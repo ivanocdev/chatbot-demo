@@ -8,6 +8,7 @@
 
 import { parseSelect } from './select.js'
 import { resolveEmbed } from './relations.js'
+import { clone } from './store.js'
 
 // ---------------------------------------------------------------------------
 // Value helpers
@@ -487,9 +488,9 @@ export class QueryBuilder {
     const out = {}
     for (const node of tree) {
       if (node.type === 'star') {
-        Object.assign(out, structuredClone(row))
+        Object.assign(out, clone(row))
       } else if (node.type === 'column') {
-        out[node.alias] = structuredClone(readPath(row, node.name) ?? null)
+        out[node.alias] = clone(readPath(row, node.name) ?? null)
       } else if (node.type === 'embed') {
         const { target, related, many } = resolveEmbed(this.db, table, row, node)
         if (many) {

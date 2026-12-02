@@ -160,6 +160,16 @@ describe('auth', () => {
   })
 })
 
+describe('session restore', () => {
+  it('restores a session from its access token', async () => {
+    const { data } = await db.auth.signInWithPassword({ email: 'admin@demo.com', password: 'demo1234' })
+    await db.auth.signOut()
+    const restored = await db.auth.setSession({ access_token: data.session.access_token })
+    expect(restored.data.user.id).toBe('u-1')
+    expect((await db.auth.setSession({ access_token: 'nope' })).error).toBeTruthy()
+  })
+})
+
 describe('realtime', () => {
   it('pushes inserts to subscribed channels', async () => {
     const events = []
