@@ -9,9 +9,17 @@ import { supabase, isDemo } from "../api/client";
 const API_URL = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 
 async function post(path, body) {
+  // The bot server only accepts requests from signed-in panel users.
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
   const response = await fetch(`${API_URL}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      ...(session?.access_token && { Authorization: `Bearer ${session.access_token}` }),
+    },
     body: JSON.stringify(body),
   });
   const data = await response.json().catch(() => ({}));
