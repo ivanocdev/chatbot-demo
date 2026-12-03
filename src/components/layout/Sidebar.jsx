@@ -11,11 +11,14 @@ import {
   Megaphone,
   LogOut,
   MoreVertical,
+  X,
 } from "lucide-react";
 
-export default function Sidebar() {
+export default function Sidebar({ mobileOpen = false, onMobileClose = () => {} }) {
   const [showMenu, setShowMenu] = useState(false);
-  const [collapsed, setCollapsed] = useState(true);
+  const [collapsedPref, setCollapsed] = useState(true);
+  // Abierto como menú en móvil se muestra completo, con etiquetas
+  const collapsed = collapsedPref && !mobileOpen;
   const { cerrarSesion } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,7 +41,9 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+    <aside
+      className={`sidebar ${collapsed ? "collapsed" : ""} ${mobileOpen ? "open" : ""}`}
+    >
       <div className="sidebar-header">
         <div className="sidebar-logo">
           <img className="logo-icon" src="/logo.svg" alt="" width="32" height="32" />
@@ -46,7 +51,7 @@ export default function Sidebar() {
         </div>
         <button
           className="collapse-btn"
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={() => setCollapsed(!collapsedPref)}
           title={collapsed ? "Expandir" : "Colapsar"}
         >
           {collapsed ? (
@@ -55,6 +60,14 @@ export default function Sidebar() {
             <ChevronLeft size={16} strokeWidth={2.5} />
           )}
         </button>
+        <button
+          type="button"
+          className="sidebar-close-btn"
+          onClick={onMobileClose}
+          aria-label="Cerrar menú"
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
       </div>
 
       <nav className="sidebar-nav">
@@ -62,7 +75,10 @@ export default function Sidebar() {
           <button
             key={item.id}
             className={`nav-item ${isActive(item.path) ? "active" : ""}`}
-            onClick={() => navigate(item.path)}
+            onClick={() => {
+              navigate(item.path);
+              onMobileClose();
+            }}
             title={collapsed ? item.label : ""}
           >
             <item.icon className="nav-icon" size={20} strokeWidth={2} aria-hidden="true" />
