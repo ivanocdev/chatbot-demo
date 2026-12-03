@@ -181,7 +181,7 @@ textarea {
 }
 
 .nav-icon {
-  font-size: 20px;
+  flex-shrink: 0;
   transition: transform 0.2s;
 }
 
@@ -1802,12 +1802,14 @@ textarea {
   background: transparent;
   border: none;
   color: rgba(255, 255, 255, 0.7);
-  font-size: 24px;
   cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
   transition: all 0.2s;
-  line-height: 1;
 }
 
 .profile-menu-btn:hover {
@@ -1854,9 +1856,6 @@ textarea {
   color: #fca5a5;
 }
 
-.profile-menu-item span:first-child {
-  font-size: 18px;
-}
 
 @keyframes slideUp {
   from {

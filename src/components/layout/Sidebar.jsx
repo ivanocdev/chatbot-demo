@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../../store/AuthStore";
-import { ChevronRight, ChevronLeft } from "lucide-react";
+import {
+  ChevronRight,
+  ChevronLeft,
+  LayoutDashboard,
+  MessageCircle,
+  Users,
+  Package,
+  Megaphone,
+  LogOut,
+  MoreVertical,
+} from "lucide-react";
 
 export default function Sidebar() {
   const [showMenu, setShowMenu] = useState(false);
@@ -11,11 +21,11 @@ export default function Sidebar() {
   const location = useLocation();
 
   const menuItems = [
-    { id: "dashboard", label: "Dashboard", icon: "📊", path: "/dashboard" },
-    { id: "chats", label: "Conversaciones", icon: "💬", path: "/chats" },
-    { id: "customers", label: "Clientes", icon: "👥", path: "/customers" },
-    { id: "almacen", label: "Almacen", icon: "📦", path: "/almacen" },
-    { id: "promotions", label: "Promociones", icon: "🎁", path: "/promotions" },
+    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+    { id: "chats", label: "Conversaciones", icon: MessageCircle, path: "/chats" },
+    { id: "customers", label: "Clientes", icon: Users, path: "/customers" },
+    { id: "almacen", label: "Almacen", icon: Package, path: "/almacen" },
+    { id: "promotions", label: "Promociones", icon: Megaphone, path: "/promotions" },
   ];
 
   const handleLogout = async () => {
@@ -55,7 +65,7 @@ export default function Sidebar() {
             onClick={() => navigate(item.path)}
             title={collapsed ? item.label : ""}
           >
-            <span className="nav-icon">{item.icon}</span>
+            <item.icon className="nav-icon" size={20} strokeWidth={2} aria-hidden="true" />
             {!collapsed && <span className="nav-label">{item.label}</span>}
           </button>
         ))}
@@ -73,8 +83,9 @@ export default function Sidebar() {
               <button
                 className="profile-menu-btn"
                 onClick={() => setShowMenu(!showMenu)}
+                aria-label="Opciones de la cuenta"
               >
-                ⋮
+                <MoreVertical size={18} />
               </button>
             </>
           )}
@@ -89,7 +100,7 @@ export default function Sidebar() {
                 handleLogout();
               }}
             >
-              <span>🚪</span>
+              <LogOut size={18} aria-hidden="true" />
               <span>Salir</span>
             </button>
           </div>
