@@ -58,13 +58,18 @@ export default function DashboardPage() {
           icon: MessageCircle,
           trend: "Último mes",
           trendUp: true,
+          trendIcon: false,
         },
         {
           title: "Promociones activas",
           value: String(data.activePromotions),
           icon: Megaphone,
-          trend: "+2",
+          trend:
+            data.scheduledPromotions === 1
+              ? "1 programada"
+              : `${data.scheduledPromotions} programadas`,
           trendUp: true,
+          trendIcon: false,
         },
       ]);
     } catch (error) {

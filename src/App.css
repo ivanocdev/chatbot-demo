@@ -539,6 +539,10 @@ textarea {
   color: #dc2626;
 }
 
+.trend-neutral {
+  color: #6b7280;
+}
+
 .dashboard-content {
   padding: 0 40px 40px;
 }

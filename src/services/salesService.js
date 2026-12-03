@@ -27,8 +27,16 @@ export const getSalesStats = async () => {
 
   if (chatsError) throw chatsError;
 
-  // Promociones activas (placeholder por ahora)
-  const activePromotions = 4;
+  // Promociones: activas y programadas (antes era un 4 fijo)
+  let activePromotions = 0;
+  let scheduledPromotions = 0;
+  const { data: promos, error: promosError } = await supabase
+    .from("promotions")
+    .select("status");
+  if (!promosError && promos) {
+    activePromotions = promos.filter((p) => p.status === "activa").length;
+    scheduledPromotions = promos.filter((p) => p.status === "programada").length;
+  }
 
   // Calcular total en pesos
   const totalSales =
@@ -38,6 +46,7 @@ export const getSalesStats = async () => {
     totalSales: Math.round(totalSales),
     activeChats: activeChats || 0,
     activePromotions,
+    scheduledPromotions,
     salesCount: sales.length,
   };
 };
