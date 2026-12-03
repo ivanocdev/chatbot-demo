@@ -1435,6 +1435,9 @@ textarea {
 
 .promotion-message {
   font-size: 14px;
+  line-height: 1.5;
+  /* Siempre dos líneas: las tarjetas quedan alineadas aunque el texto sea corto */
+  min-height: 3em;
   color: #6b7280;
   margin-bottom: 16px;
   overflow: hidden;
