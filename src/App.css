@@ -2324,6 +2324,7 @@ textarea {
   .modal-small,
   .modal-medium,
   .modal-large {
+    width: 100%;
     max-width: 100%;
   }
 }
