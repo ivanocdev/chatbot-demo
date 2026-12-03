@@ -452,7 +452,8 @@ textarea {
 }
 
 .stats-icon {
-  font-size: 32px;
+  flex-shrink: 0;
+  color: var(--pb-primary);
   width: 56px;
   height: 56px;
   display: flex;
@@ -480,8 +481,33 @@ textarea {
 }
 
 .stats-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   font-weight: 500;
+}
+
+.btn-ver-ticket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--pb-primary);
+  transition: background 0.2s;
+}
+
+.btn-ver-ticket:hover {
+  background: var(--pb-primary-soft);
+}
+
+.ticket-empty {
+  display: inline-block;
+  width: 32px;
+  text-align: center;
+  color: #9ca3af;
 }
 
 .trend-up {

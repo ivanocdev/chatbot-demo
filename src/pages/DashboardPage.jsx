@@ -2,20 +2,21 @@ import StatsCard from "../components/dashboard/StatsCard";
 import RecentTickets from "../components/dashboard/RecentTickets";
 import { useState, useEffect } from "react";
 import { getSalesStats } from "../services/salesService";
+import { Wallet, MessageCircle, Megaphone } from "lucide-react";
 
 export default function DashboardPage() {
   const [stats, setStats] = useState([
     {
       title: "Ventas Totales",
       value: "0",
-      icon: "💰",
+      icon: Wallet,
       trend: "",
       trendUp: true,
     },
     {
       title: "Conversaciones Activas",
       value: "0",
-      icon: "💬",
+      icon: MessageCircle,
       trend: "",
       trendUp: true,
     },
@@ -29,7 +30,7 @@ export default function DashboardPage() {
     {
       title: "Promociones Activas",
       value: "0",
-      icon: "🎁",
+      icon: Megaphone,
       trend: "",
       trendUp: true,
     },
@@ -47,21 +48,21 @@ export default function DashboardPage() {
         {
           title: "Ventas Totales",
           value: `$${data.totalSales.toLocaleString()}`,
-          icon: "💰",
+          icon: Wallet,
           trend: `${data.salesCount} ventas`,
           trendUp: true,
         },
         {
           title: "Conversaciones Activas",
           value: String(data.activeChats),
-          icon: "💬",
+          icon: MessageCircle,
           trend: "Ultimo mes",
           trendUp: true,
         },
         {
           title: "Promociones Activas",
           value: String(data.activePromotions),
-          icon: "🎁",
+          icon: Megaphone,
           trend: "+2",
           trendUp: true,
         },
