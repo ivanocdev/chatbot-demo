@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { sendMessage } from "../../services/botApi";
+import { AlertCircle, LoaderCircle, SendHorizontal } from "lucide-react";
 
 export default function MessageInput({ user, onMessageSent }) {
   const [message, setMessage] = useState("");
@@ -36,7 +37,12 @@ export default function MessageInput({ user, onMessageSent }) {
 
   return (
     <div className="message-input-container">
-      {error && <div className="message-error">⚠️ {error}</div>}
+      {error && (
+        <div className="message-error">
+          <AlertCircle size={14} aria-hidden="true" />
+          {error}
+        </div>
+      )}
       <form onSubmit={handleSubmit} className="message-input-form">
         <textarea
           value={message}
@@ -51,8 +57,13 @@ export default function MessageInput({ user, onMessageSent }) {
           type="submit"
           className="send-button"
           disabled={!message.trim() || sending}
+          aria-label="Enviar mensaje"
         >
-          {sending ? "⏳" : "📤"}
+          {sending ? (
+            <LoaderCircle size={20} className="spin" aria-hidden="true" />
+          ) : (
+            <SendHorizontal size={20} aria-hidden="true" />
+          )}
         </button>
       </form>
     </div>

@@ -4,6 +4,7 @@ import { es } from "date-fns/locale";
 import MessageBubble from "./MessageBubble";
 import UserInfo from "./UserInfo";
 import MessageInput from "./MessageInput";
+import { MessageCircle } from "lucide-react";
 
 export default function ChatMessages({ user, messages, loading, onBack }) {
   const messagesEndRef = useRef(null);
@@ -20,8 +21,10 @@ export default function ChatMessages({ user, messages, loading, onBack }) {
     return (
       <div className="chat-messages-container">
         <div className="empty-state">
-          <div className="empty-icon">💬</div>
-          <h2>Bienvenido al Chat Viewer</h2>
+          <div className="empty-icon">
+            <MessageCircle size={64} strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <h2>Conversaciones de WhatsApp</h2>
           <p>Selecciona un contacto de la izquierda para ver la conversación</p>
         </div>
       </div>

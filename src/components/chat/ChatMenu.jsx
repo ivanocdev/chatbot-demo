@@ -1,6 +1,7 @@
 import { setUserBlocked } from "../../services/botApi";
 import { useState, useEffect, useRef } from "react";
 import Swal from "sweetalert2";
+import { Ban, CircleCheck, MoreVertical } from "lucide-react";
 
 export default function ChatMenu({ user, onUserBlocked }) {
   const [showMenu, setShowMenu] = useState(false);
@@ -72,14 +73,19 @@ export default function ChatMenu({ user, onUserBlocked }) {
       <button
         className="chat-menu-button"
         onClick={() => setShowMenu(!showMenu)}
+        aria-label="Opciones del chat"
       >
-        ⋮
+        <MoreVertical size={18} aria-hidden="true" />
       </button>
 
       {showMenu && (
         <div className="chat-dropdown-menu">
           <button className="chat-menu-item danger" onClick={handleBlockUser}>
-            <span>{user.metadata?.blocked ? "✅" : "🚫"}</span>
+            {user.metadata?.blocked ? (
+              <CircleCheck size={18} aria-hidden="true" />
+            ) : (
+              <Ban size={18} aria-hidden="true" />
+            )}
             <span>{user.metadata?.blocked ? "Desbloquear" : "Bloquear"}</span>
           </button>
         </div>

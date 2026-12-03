@@ -1,4 +1,5 @@
 import ChatMenu from "./ChatMenu";
+import { Ban } from "lucide-react";
 import { formatoHoraChat } from "../../utils/fechas";
 import { formatTelefono } from "../../utils/telefono";
 
@@ -53,7 +54,9 @@ export default function ChatList({
                     ? user.name.charAt(0).toUpperCase()
                     : user.phone.charAt(0)}
                   {user.metadata?.blocked && (
-                    <div className="blocked-indicator">🚫</div>
+                    <div className="blocked-indicator" title="Bloqueado">
+                      <Ban size={12} aria-hidden="true" />
+                    </div>
                   )}
                 </div>
                 <div className="chat-info">
