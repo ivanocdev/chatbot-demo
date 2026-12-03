@@ -1,14 +1,18 @@
+import { Lightbulb } from "lucide-react";
+
 export default function PromotionPreview({ data }) {
   return (
     <div className="promotion-preview">
-      <h3>📱 Vista Previa</h3>
+      <h3>Vista Previa</h3>
       <p className="preview-subtitle">Así se verá tu promoción en WhatsApp</p>
 
       <div className="whatsapp-preview">
         <div className="whatsapp-header">
-          <div className="whatsapp-avatar">🤖</div>
+          <div className="whatsapp-avatar">
+            <img src="/logo.svg" alt="" width="40" height="40" />
+          </div>
           <div className="whatsapp-info">
-            <p className="whatsapp-name">ChatBot</p>
+            <p className="whatsapp-name">PediBot</p>
             <p className="whatsapp-status">en línea</p>
           </div>
         </div>
@@ -31,9 +35,9 @@ export default function PromotionPreview({ data }) {
       </div>
 
       <div className="preview-info">
+        <Lightbulb size={16} aria-hidden="true" />
         <p>
-          💡 <strong>Tip:</strong> Usa emojis para hacer tu mensaje más
-          atractivo
+          <strong>Tip:</strong> Usa emojis para hacer tu mensaje más atractivo
         </p>
       </div>
     </div>

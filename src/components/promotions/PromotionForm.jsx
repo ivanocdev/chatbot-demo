@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PromotionPreview from "./PromotionPreview";
+import { ImagePlus, Save } from "lucide-react";
 
 export default function PromotionForm({ onClose }) {
   const [formData, setFormData] = useState({
@@ -33,7 +34,7 @@ export default function PromotionForm({ onClose }) {
   return (
     <div className="promotion-form-wrapper">
       <div className="form-section">
-        <h2>📝 Crear Nueva Promoción</h2>
+        <h2>Crear Nueva Promoción</h2>
 
         <form onSubmit={handleSubmit} className="promotion-form">
           <div className="form-group">
@@ -69,7 +70,9 @@ export default function PromotionForm({ onClose }) {
                   />
                 ) : (
                   <div className="upload-placeholder">
-                    <span className="upload-icon">📸</span>
+                    <span className="upload-icon">
+                      <ImagePlus size={40} strokeWidth={1.5} aria-hidden="true" />
+                    </span>
                     <p>Haz clic para subir una imagen</p>
                     <p className="upload-hint">PNG, JPG hasta 5MB</p>
                   </div>
@@ -98,7 +101,8 @@ export default function PromotionForm({ onClose }) {
               Cancelar
             </button>
             <button type="submit" className="btn-primary">
-              💾 Guardar Promoción
+              <Save size={16} aria-hidden="true" />
+              Guardar Promoción
             </button>
           </div>
         </form>

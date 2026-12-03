@@ -2,6 +2,7 @@ import { useState } from "react";
 import PromotionForm from "../components/promotions/PromotionForm.jsx";
 import PromotionsList from "../components/promotions/PromotionList.jsx";
 import Modal from "../components/common/Modal";
+import { Plus, X } from "lucide-react";
 
 export default function PromotionsPage() {
   const [showForm, setShowForm] = useState(false);
@@ -16,7 +17,8 @@ export default function PromotionsPage() {
           </p>
         </div>
         <button className="btn-primary" onClick={() => setShowForm(!showForm)}>
-          {showForm ? "❌ Cancelar" : "➕ Nueva Promoción"}
+          {showForm ? <X size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+          {showForm ? "Cancelar" : "Nueva Promoción"}
         </button>
       </div>
 

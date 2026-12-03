@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { X } from "lucide-react";
 
 export default function Modal({ isOpen, onClose, children, size = "medium" }) {
   useEffect(() => {
@@ -40,8 +41,9 @@ export default function Modal({ isOpen, onClose, children, size = "medium" }) {
           className="modal-close-btn"
           onClick={onClose}
           title="Cerrar (ESC)"
+          aria-label="Cerrar"
         >
-          ✕
+          <X size={18} aria-hidden="true" />
         </button>
         <div className="modal-content">{children}</div>
       </div>

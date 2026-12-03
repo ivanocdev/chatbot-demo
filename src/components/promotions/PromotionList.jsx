@@ -1,3 +1,5 @@
+import { CalendarDays, Eye, Pencil, Send, Trash2 } from "lucide-react";
+
 export default function PromotionsList() {
   // Sample campaigns. The images live in /public/promos so the demo
   // doesn't depend on third-party URLs.
@@ -46,7 +48,7 @@ export default function PromotionsList() {
 
   return (
     <div className="promotions-list">
-      <h2>📋 Promociones Creadas</h2>
+      <h2>Promociones Creadas</h2>
 
       <div className="promotions-grid">
         {promotions.map((promo) => (
@@ -70,21 +72,27 @@ export default function PromotionsList() {
 
               <div className="promotion-stats">
                 <div className="stat-item">
-                  <span className="stat-icon">📤</span>
+                  <Send className="stat-icon" size={15} aria-hidden="true" />
                   <span className="stat-text">
                     Enviado a {promo.sentTo} clientes
                   </span>
                 </div>
                 <div className="stat-item">
-                  <span className="stat-icon">📅</span>
+                  <CalendarDays className="stat-icon" size={15} aria-hidden="true" />
                   <span className="stat-text">{promo.date}</span>
                 </div>
               </div>
 
               <div className="promotion-actions">
-                <button className="btn-action">👁️ Ver</button>
-                <button className="btn-action">✏️ Editar</button>
-                <button className="btn-action danger">🗑️ Eliminar</button>
+                <button className="btn-action">
+                  <Eye size={15} aria-hidden="true" /> Ver
+                </button>
+                <button className="btn-action">
+                  <Pencil size={15} aria-hidden="true" /> Editar
+                </button>
+                <button className="btn-action danger">
+                  <Trash2 size={15} aria-hidden="true" /> Eliminar
+                </button>
               </div>
             </div>
           </div>
