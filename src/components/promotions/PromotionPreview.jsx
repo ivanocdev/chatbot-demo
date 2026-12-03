@@ -1,10 +1,14 @@
 import { Lightbulb } from "lucide-react";
 
-export default function PromotionPreview({ data }) {
+export default function PromotionPreview({ data, showHeading = true, showTip = true }) {
   return (
     <div className="promotion-preview">
-      <h3>Vista previa</h3>
-      <p className="preview-subtitle">Así se verá tu promoción en WhatsApp</p>
+      {showHeading && (
+        <>
+          <h3>Vista previa</h3>
+          <p className="preview-subtitle">Así se verá tu promoción en WhatsApp</p>
+        </>
+      )}
 
       <div className="whatsapp-preview">
         <div className="whatsapp-header">
@@ -34,12 +38,14 @@ export default function PromotionPreview({ data }) {
         </div>
       </div>
 
-      <div className="preview-info">
-        <Lightbulb size={16} aria-hidden="true" />
-        <p>
-          <strong>Tip:</strong> Usa emojis para hacer tu mensaje más atractivo
-        </p>
-      </div>
+      {showTip && (
+        <div className="preview-info">
+          <Lightbulb size={16} aria-hidden="true" />
+          <p>
+            <strong>Tip:</strong> Usa emojis para hacer tu mensaje más atractivo
+          </p>
+        </div>
+      )}
     </div>
   );
 }

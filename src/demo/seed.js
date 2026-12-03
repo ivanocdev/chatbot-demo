@@ -204,6 +204,43 @@ for (let i = 0; i < 34; i++) {
 }
 sales.sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
 
+// --- Promotions ---------------------------------------------------------------
+
+const dateOnly = (iso) => iso.split('T')[0]
+
+const promotions = [
+  {
+    id: 1,
+    title: '2×1 en néctar de mango',
+    message: '🥭 Compra un paquete de néctar de mango y llévate el segundo gratis. Válido toda la semana al pedir por WhatsApp.',
+    image: '/promos/mango.svg',
+    status: 'activa',
+    sent_to: 245,
+    send_date: dateOnly(ago(2 * DAY)),
+    created_at: ago(3 * DAY),
+  },
+  {
+    id: 2,
+    title: 'Semana de la guayaba',
+    message: '🤩 15% de descuento en bebida de guayaba al pedir por WhatsApp. Aplica en paquetes de 12 y 24 piezas.',
+    image: '/promos/guayaba.svg',
+    status: 'programada',
+    sent_to: 0,
+    send_date: dateOnly(ago(-5 * DAY)),
+    created_at: ago(1 * DAY),
+  },
+  {
+    id: 3,
+    title: 'Combo surtido del mes',
+    message: '🎁 Arma tu combo con 4 sabores y paga solo 3. Mezcla néctar, jugo y bebida en el mismo pedido.',
+    image: '/promos/combo.svg',
+    status: 'finalizada',
+    sent_to: 189,
+    send_date: dateOnly(ago(32 * DAY)),
+    created_at: ago(34 * DAY),
+  },
+]
+
 export const seed = {
   auth_users: [{ id: ADMIN_AUTH_ID, email: DEMO_EMAIL, password: DEMO_PASSWORD, user_metadata: { name: 'Administrador' } }],
   users: [admin, ...customers],
@@ -215,6 +252,7 @@ export const seed = {
   stock_entries,
   sales,
   sale_items,
+  promotions,
 }
 
 /** Customers referenced by phone in the demo bot replies. */
