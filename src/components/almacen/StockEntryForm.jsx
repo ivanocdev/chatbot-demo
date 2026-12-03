@@ -15,6 +15,13 @@ export default function StockEntryForm({
   });
   const [loading, setLoading] = useState(false);
 
+  // Solo los sabores que maneja el producto elegido (antes aparecían
+  // todos y se podía registrar una entrada de un sabor que no existe)
+  const producto = products.find((p) => String(p.id) === formData.product_id);
+  const saboresDelProducto = producto
+    ? sabores.filter((s) => producto.saboresData?.[s.id])
+    : [];
+
   const isFormValid = () => {
     return (
       formData.product_id !== "" &&
@@ -107,16 +114,22 @@ export default function StockEntryForm({
               required
             >
               <option value="">Selecciona un sabor</option>
-              {sabores.map((sabor) => (
+              {saboresDelProducto.map((sabor) => (
                 <option key={sabor.id} value={sabor.id}>
                   {sabor.nombre}
                 </option>
               ))}
             </select>
-            {!formData.product_id && (
+            {!formData.product_id ? (
               <small className="input-hint">
                 Primero selecciona un producto
               </small>
+            ) : (
+              saboresDelProducto.length === 0 && (
+                <small className="input-hint">
+                  Este producto no tiene sabores; agrégalos al editarlo.
+                </small>
+              )
             )}
           </div>
 
