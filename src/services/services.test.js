@@ -9,8 +9,14 @@ describe("sales", () => {
     const sales = await getRecentSales(3);
     expect(sales).toHaveLength(3);
     expect(sales[0].id).toMatch(/^TKT-\d{3}$/);
-    expect(sales[0].amount).toMatch(/^\$\d+\.\d{2}$/);
+    expect(sales[0].amount).toMatch(/^\$\d{1,3}(,\d{3})*\.\d{2}$/);
     expect(["completado", "pendiente"]).toContain(sales[0].status);
+  });
+
+  it("leaves the ticket empty when the bot did not generate one", async () => {
+    const sales = await getRecentSales(10);
+    expect(sales.every((s) => s.ticket === null || typeof s.ticket === "string")).toBe(true);
+    expect(sales.some((s) => s.ticket === null)).toBe(true);
   });
 
   it("returns totals for the stat cards", async () => {
