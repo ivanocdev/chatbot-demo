@@ -1,97 +1,72 @@
-import { useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { createCustomer, updateCustomer } from "../../services/customerService";
 import { AlertCircle, CalendarDays, Save } from "lucide-react";
-import { parseFechaLocal } from "../../utils/fechas";
+import { aISOLocal, parseFechaLocal, proximaFecha } from "../../utils/fechas";
+
+const FRECUENCIAS = ["Semanal", "Quincenal", "Mensual"];
+
+const fechaLarga = (iso) =>
+  parseFechaLocal(iso).toLocaleDateString("es-MX", {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+// La fecha guardada puede venir como "AAAA-MM-DD" o como ISO con hora
+const fechaInicial = (valor) => (valor ? aISOLocal(parseFechaLocal(valor)) : "");
 
 export default function CustomerForm({ customer, onClose, onSuccess }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    startDate: "",
-  });
+  const fechaOriginal = fechaInicial(customer?.metadata?.startDate);
+  const [formData, setFormData] = useState(() => ({
+    name: customer?.name || "",
+    phone: customer?.phone?.startsWith("521")
+      ? customer.phone.substring(3)
+      : customer?.phone || "",
+    startDate: fechaOriginal,
+    frequency: customer?.metadata?.frequency || "Semanal",
+  }));
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [dateError, setDateError] = useState("");
-  const [nextDate, setNextDate] = useState("");
 
-  useEffect(() => {
-    if (customer) {
-      const phoneWithoutPrefix = customer.phone?.startsWith("521")
-        ? customer.phone.substring(3)
-        : customer.phone;
+  const manana = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return aISOLocal(d);
+  }, []);
 
-      setFormData({
-        name: customer.name || "",
-        phone: phoneWithoutPrefix,
-        startDate: customer.metadata?.startDate || "",
-      });
-    }
-  }, [customer]);
+  // Al crear (o al cambiar la fecha) debe ser futura; al editar se puede
+  // conservar la fecha original aunque ya haya pasado.
+  const fechaCambio = !customer || formData.startDate !== fechaOriginal;
+  const dateError =
+    formData.startDate && fechaCambio && formData.startDate < manana
+      ? "La fecha de inicio debe ser posterior a hoy"
+      : "";
 
-  useEffect(() => {
-    calculateNextDate();
-    validateDate();
-  }, [formData.startDate]);
+  const nextDate = proximaFecha(formData.startDate, formData.frequency);
 
-  const validateDate = () => {
-    if (!formData.startDate) {
-      setDateError("");
-      return false;
-    }
-
-    const selected = parseFechaLocal(formData.startDate);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    if (selected <= today) {
-      setDateError("La fecha de inicio debe ser posterior a hoy");
-      return false;
-    }
-
-    setDateError("");
-    return true;
-  };
-
-  const calculateNextDate = () => {
-    if (!formData.startDate) {
-      setNextDate("");
-      return;
-    }
-
-    const start = new Date(formData.startDate);
-    start.setDate(start.getDate() + 7); // Siempre sumar 7 días (semanal)
-    setNextDate(start.toISOString().split("T")[0]);
-  };
-
-  const isFormValid = () => {
-    return (
-      formData.name.trim() !== "" &&
-      formData.phone.length === 10 &&
-      formData.startDate !== "" &&
-      !dateError
-    );
-  };
+  const isFormValid =
+    formData.name.trim() !== "" &&
+    formData.phone.length === 10 &&
+    formData.startDate !== "" &&
+    !dateError;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!isFormValid()) {
-      return;
-    }
+    if (!isFormValid) return;
 
     setLoading(true);
     setError(null);
 
     try {
-      const fullPhone = `521${formData.phone}`;
-
       const customerData = {
-        name: formData.name,
-        phone: fullPhone,
+        name: formData.name.trim(),
+        phone: `521${formData.phone}`,
         metadata: {
+          ...(customer?.metadata ?? {}),
           startDate: formData.startDate,
-          frequency: "Semanal", // Siempre semanal
-          nextDate: nextDate,
+          frequency: formData.frequency,
+          nextDate,
         },
       };
 
@@ -110,13 +85,6 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
     }
   };
 
-  // Obtener fecha mínima (mañana)
-  const getMinDate = () => {
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    return tomorrow.toISOString().split("T")[0];
-  };
-
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
@@ -132,33 +100,50 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               id="name"
               placeholder="Ej: Tienda San Luis, Juan Pérez"
               value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               required
             />
           </div>
 
-          <div className="form-group">
-            <label htmlFor="phone">Número de teléfono *</label>
-            <div className="phone-input-container">
-              <span className="phone-prefix">+52</span>
-              <input
-                type="text"
-                id="phone"
-                className="phone-input"
-                placeholder="7771234567"
-                value={formData.phone}
-                onChange={(e) => {
-                  const value = e.target.value.replace(/\D/g, "").slice(0, 10);
-                  setFormData({ ...formData, phone: value });
-                }}
-                pattern="[0-9]{10}"
-                maxLength="10"
-                required
-              />
+          <div className="form-row">
+            <div className="form-group">
+              <label htmlFor="phone">Número de teléfono *</label>
+              <div className="phone-input-container">
+                <span className="phone-prefix">+52</span>
+                <input
+                  type="text"
+                  id="phone"
+                  className="phone-input"
+                  placeholder="7771234567"
+                  inputMode="numeric"
+                  value={formData.phone}
+                  onChange={(e) => {
+                    const value = e.target.value.replace(/\D/g, "").slice(0, 10);
+                    setFormData({ ...formData, phone: value });
+                  }}
+                  pattern="[0-9]{10}"
+                  maxLength="10"
+                  required
+                />
+              </div>
+              <small className="input-hint">10 dígitos, sin el +52</small>
             </div>
-            <small className="input-hint">Ingresa 10 dígitos sin el +52</small>
+
+            <div className="form-group">
+              <label htmlFor="frequency">Frecuencia de pedido *</label>
+              <select
+                id="frequency"
+                value={formData.frequency}
+                onChange={(e) => setFormData({ ...formData, frequency: e.target.value })}
+              >
+                {FRECUENCIAS.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
+              <small className="input-hint">El bot le recuerda hacer su pedido</small>
+            </div>
           </div>
 
           <div className="form-group">
@@ -168,21 +153,22 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               id="startDate"
               className={`date-input ${dateError ? "input-error" : ""}`}
               value={formData.startDate}
-              onChange={(e) =>
-                setFormData({ ...formData, startDate: e.target.value })
-              }
-              min={getMinDate()}
+              onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+              min={fechaCambio ? manana : undefined}
               required
             />
-            {dateError && (
+            {dateError ? (
               <small className="error-hint">
                 <AlertCircle size={14} aria-hidden="true" />
                 {dateError}
               </small>
+            ) : (
+              <small className="input-hint">
+                {customer
+                  ? "Puedes conservar la fecha original o elegir una a partir de mañana"
+                  : "A partir de mañana"}
+              </small>
             )}
-            <small className="input-hint">
-              Debe ser una fecha futura (no hoy ni anteriores)
-            </small>
           </div>
 
           {formData.startDate && !dateError && (
@@ -190,31 +176,17 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               <div className="next-date-preview">
                 <div className="preview-label">
                   <CalendarDays size={14} aria-hidden="true" />
-                  Primer pedido (semanal)
+                  Primer pedido
                 </div>
-                <div className="preview-date">
-                  {parseFechaLocal(formData.startDate).toLocaleDateString("es-MX", {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </div>
+                <div className="preview-date">{fechaLarga(formData.startDate)}</div>
               </div>
               <div className="next-date-preview">
                 <div className="preview-label">
                   <CalendarDays size={14} aria-hidden="true" />
-                  Próximo pedido (semanal)
+                  Próximo pedido ({formData.frequency.toLowerCase()})
                 </div>
-                <div className="preview-date">
-                  {parseFechaLocal(nextDate).toLocaleDateString("es-MX", {
-                    weekday: "long",
-                    year: "numeric",
-                    month: "long",
-                    day: "numeric",
-                  })}
-                </div>
-              </div>{" "}
+                <div className="preview-date">{fechaLarga(nextDate)}</div>
+              </div>
             </div>
           )}
 
@@ -230,7 +202,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
             <button
               type="submit"
               className="btn-primary"
-              disabled={loading || !isFormValid()}
+              disabled={loading || !isFormValid}
             >
               {!loading && <Save size={16} aria-hidden="true" />}
               {loading

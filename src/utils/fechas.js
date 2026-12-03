@@ -50,3 +50,38 @@ export function formatoHoraChat(valor, ahora = new Date()) {
     year: "2-digit",
   });
 }
+
+/** Fecha local como "AAAA-MM-DD" (lo que espera un input date). */
+export function aISOLocal(fecha) {
+  const d = fecha instanceof Date ? fecha : parseFechaLocal(fecha);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/** Suma un periodo como lo hace el bot: semana, dos semanas o un mes. */
+export function sumarFrecuencia(fecha, frecuencia) {
+  const d = new Date(fecha);
+  switch ((frecuencia || "").toLowerCase()) {
+    case "quincenal":
+      d.setDate(d.getDate() + 14);
+      break;
+    case "mensual":
+      d.setMonth(d.getMonth() + 1);
+      break;
+    default:
+      d.setDate(d.getDate() + 7);
+  }
+  return d;
+}
+
+/**
+ * Próximo pedido: un periodo después del inicio y, si esa fecha ya pasó,
+ * el primero de la serie que caiga después de hoy.
+ */
+export function proximaFecha(inicio, frecuencia, hoy = new Date()) {
+  if (!inicio) return "";
+  const limite = new Date(hoy);
+  limite.setHours(0, 0, 0, 0);
+  let siguiente = sumarFrecuencia(parseFechaLocal(inicio), frecuencia);
+  while (siguiente <= limite) siguiente = sumarFrecuencia(siguiente, frecuencia);
+  return aISOLocal(siguiente);
+}

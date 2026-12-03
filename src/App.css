@@ -2087,8 +2087,9 @@ textarea {
 }
 
 .dates {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 /* Next Date Preview */
@@ -2097,8 +2098,7 @@ textarea {
   border-left: 4px solid var(--pb-primary);
   padding: 16px 20px;
   border-radius: 8px;
-  margin-top: 8px;
-  width: 45%;
+  margin-top: 0;
 }
 
 .preview-label {
@@ -3859,4 +3859,10 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .modal-content .promotion-form .image-preview {
   object-fit: contain;
   background: #f9fafb;
+}
+
+@media (max-width: 480px) {
+  .dates {
+    grid-template-columns: 1fr;
+  }
 }

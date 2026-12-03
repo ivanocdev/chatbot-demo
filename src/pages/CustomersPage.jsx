@@ -51,6 +51,7 @@ export default function CustomersPage() {
 
       <Modal isOpen={showForm} onClose={handleCloseForm} size="medium">
         <CustomerForm
+          key={editingCustomer?.id ?? "nuevo"}
           customer={editingCustomer}
           onClose={handleCloseForm}
           onSuccess={handleSuccess}
