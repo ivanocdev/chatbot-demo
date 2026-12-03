@@ -1,5 +1,6 @@
 import { useState } from "react";
 import PromotionPreview from "./PromotionPreview";
+import Swal from "sweetalert2";
 import { ImagePlus, Save } from "lucide-react";
 
 export default function PromotionForm({ onClose }) {
@@ -28,7 +29,11 @@ export default function PromotionForm({ onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Promoción guardada:", formData);
-    alert("Promoción creada exitosamente (funcionalidad pendiente)");
+    Swal.fire({
+      icon: "info",
+      title: "Promoción creada",
+      text: "El guardado y envío de promociones está pendiente en esta demo.",
+    });
   };
 
   return (
