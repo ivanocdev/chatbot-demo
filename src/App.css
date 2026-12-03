@@ -1192,6 +1192,12 @@ textarea {
   transition: all 0.2s;
 }
 
+/* .form-group label usa flex; la zona de carga debe ocupar todo el ancho */
+.form-group label.file-label {
+  display: block;
+  margin-bottom: 0;
+}
+
 .file-label:hover {
   border-color: var(--pb-primary);
   background: #f9fafb;
