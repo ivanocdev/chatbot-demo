@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { createCustomer, updateCustomer } from "../../services/customerService";
 import { AlertCircle, CalendarDays, Save } from "lucide-react";
+import { parseFechaLocal } from "../../utils/fechas";
 
 export default function CustomerForm({ customer, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
@@ -38,7 +39,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
       return false;
     }
 
-    const selected = new Date(formData.startDate);
+    const selected = parseFechaLocal(formData.startDate);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
@@ -192,7 +193,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
                   Primer Pedido (Semanal)
                 </div>
                 <div className="preview-date">
-                  {new Date(formData.startDate).toLocaleDateString("es-MX", {
+                  {parseFechaLocal(formData.startDate).toLocaleDateString("es-MX", {
                     weekday: "long",
                     year: "numeric",
                     month: "long",
@@ -206,7 +207,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
                   Próximo Pedido (Semanal)
                 </div>
                 <div className="preview-date">
-                  {new Date(nextDate).toLocaleDateString("es-MX", {
+                  {parseFechaLocal(nextDate).toLocaleDateString("es-MX", {
                     weekday: "long",
                     year: "numeric",
                     month: "long",

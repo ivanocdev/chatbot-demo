@@ -3,6 +3,7 @@ import { es } from "date-fns/locale";
 import { deleteCustomer } from "../../services/customerService";
 import Swal from "sweetalert2";
 import { CalendarDays, Pencil, Trash2, Users } from "lucide-react";
+import { parseFechaLocal } from "../../utils/fechas";
 
 export default function CustomerList({ customers, loading, onEdit, onDelete }) {
   const handleDelete = async (customer) => {
@@ -118,7 +119,7 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                   <td>
                     {customer.metadata?.startDate ? (
                       format(
-                        new Date(customer.metadata.startDate),
+                        parseFechaLocal(customer.metadata.startDate),
                         "d MMM yyyy",
                         {
                           locale: es,
@@ -146,7 +147,7 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                       <span className="next-date">
                         <CalendarDays size={14} aria-hidden="true" />
                         {format(
-                          new Date(customer.metadata.nextDate),
+                          parseFechaLocal(customer.metadata.nextDate),
                           "d MMM yyyy",
                           {
                             locale: es,
