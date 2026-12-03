@@ -41,7 +41,7 @@ export default function PromotionForm({ onClose }) {
       <div className="form-section">
         <h2>Crear nueva promoción</h2>
 
-        <form onSubmit={handleSubmit} className="promotion-form">
+        <form id="promo-form" onSubmit={handleSubmit} className="promotion-form">
           <div className="form-group">
             <label htmlFor="title">Título de la promoción</label>
             <input
@@ -90,7 +90,7 @@ export default function PromotionForm({ onClose }) {
             <label htmlFor="message">Mensaje de la promoción</label>
             <textarea
               id="message"
-              rows="6"
+              rows="4"
               placeholder="Ej: ❗En la compra de 1 paquete de jugosa llévate el segundo completamente gratis ❗🤩"
               value={formData.message}
               onChange={(e) =>
@@ -101,20 +101,23 @@ export default function PromotionForm({ onClose }) {
             <p className="char-count">{formData.message.length} caracteres</p>
           </div>
 
-          <div className="form-actions">
-            <button type="button" className="btn-secondary" onClick={onClose}>
-              Cancelar
-            </button>
-            <button type="submit" className="btn-primary">
-              <Save size={16} aria-hidden="true" />
-              Guardar promoción
-            </button>
-          </div>
         </form>
       </div>
 
       <div className="preview-section">
         <PromotionPreview data={formData} />
+      </div>
+
+      {/* Fuera del <form> para quedar bajo la vista previa; form="promo-form"
+          mantiene el envío con el botón de guardar */}
+      <div className="form-actions promo-actions">
+        <button type="button" className="btn-secondary" onClick={onClose}>
+          Cancelar
+        </button>
+        <button type="submit" form="promo-form" className="btn-primary">
+          <Save size={16} aria-hidden="true" />
+          Guardar promoción
+        </button>
       </div>
     </div>
   );
