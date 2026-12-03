@@ -1,6 +1,5 @@
-import { formatDistanceToNow } from "date-fns";
-import { es } from "date-fns/locale";
 import ChatMenu from "./ChatMenu";
+import { formatoHoraChat } from "../../utils/fechas";
 
 export default function ChatList({
   users,
@@ -60,12 +59,13 @@ export default function ChatList({
                   <div className="chat-header-info">
                     <h3>{user.name || "Usuario sin nombre"}</h3>
                     {user.last_seen_at && (
-                      <span className="chat-time">
-                        {formatDistanceToNow(new Date(user.last_seen_at), {
-                          addSuffix: true,
-                          locale: es,
-                        })}
-                      </span>
+                      <time
+                        className="chat-time"
+                        dateTime={user.last_seen_at}
+                        title={new Date(user.last_seen_at).toLocaleString("es-MX")}
+                      >
+                        {formatoHoraChat(user.last_seen_at)}
+                      </time>
                     )}
                   </div>
                   <p className="chat-phone">{user.phone}</p>
