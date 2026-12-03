@@ -3569,3 +3569,29 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 .swal2-container .swal2-confirm {
   background-color: var(--pb-primary);
 }
+
+/* Nueva promoción en el modal: vista previa compacta arriba del formulario
+   y, con espacio suficiente, formulario y vista previa lado a lado */
+.modal-content .preview-section {
+  order: -1;
+}
+
+.modal-content .whatsapp-messages {
+  min-height: 140px;
+}
+
+@media (min-width: 1280px) {
+  .modal-content .promotion-form-wrapper {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: start;
+    gap: 32px;
+  }
+
+  .modal-content .preview-section {
+    order: 0;
+  }
+
+  .modal-content .whatsapp-messages {
+    min-height: 260px;
+  }
+}
