@@ -50,7 +50,6 @@ export default function RecentTickets() {
     <div className="recent-tickets">
       <div className="section-header">
         <h2>Tickets recientes</h2>
-        <button className="btn-text">Ver todos →</button>
       </div>
 
       <div className="tickets-table">
