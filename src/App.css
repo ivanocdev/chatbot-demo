@@ -3595,3 +3595,40 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     min-height: 260px;
   }
 }
+
+/* Móvil: tablas con scroll horizontal en lugar de partir teléfonos,
+   fechas y nombres en varias líneas */
+@media (max-width: 768px) {
+  .customers-table td,
+  .tickets-table td,
+  .entries-table td,
+  .customers-table th,
+  .tickets-table th,
+  .entries-table th {
+    white-space: nowrap;
+  }
+
+  .page-actions {
+    width: 100%;
+  }
+
+  .page-actions > button {
+    flex: 1 1 auto;
+  }
+
+  .btn-back {
+    align-self: flex-start;
+    margin-bottom: 0;
+  }
+}
+
+/* Teléfonos: botones de formulario apilados y a todo el ancho */
+@media (max-width: 480px) {
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions > button {
+    width: 100%;
+  }
+}
