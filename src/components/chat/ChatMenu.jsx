@@ -69,7 +69,13 @@ export default function ChatMenu({ user, onUserBlocked }) {
   };
 
   return (
-    <div className="chat-menu-container" ref={menuRef}>
+    // El menú vive dentro de la fila del chat: sin esto, abrirlo también
+    // seleccionaba la conversación (y en móvil ocultaba la lista).
+    <div
+      className="chat-menu-container"
+      ref={menuRef}
+      onClick={(e) => e.stopPropagation()}
+    >
       <button
         className="chat-menu-button"
         onClick={() => setShowMenu(!showMenu)}
