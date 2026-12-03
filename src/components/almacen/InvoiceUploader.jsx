@@ -78,7 +78,7 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
       showCancelButton: true,
       confirmButtonText: "Sí, registrar",
       cancelButtonText: "Cancelar",
-      confirmButtonColor: "#3b82f6",
+      confirmButtonColor: "#008069",
     });
 
     if (!confirm.isConfirmed) return;

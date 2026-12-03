@@ -17,7 +17,7 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      cancelButtonColor: "#6b7280",
       confirmButtonText: "Sí, eliminar",
       cancelButtonText: "Cancelar",
     });
@@ -110,7 +110,7 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
                       />
                     </td>
                     <td style={{ textAlign: "center" }}>
-                      <strong style={{ fontSize: "16px", color: "#3b82f6" }}>
+                      <strong style={{ fontSize: "16px", color: "#111827" }}>
                         {totalEntradas}
                       </strong>
                     </td>

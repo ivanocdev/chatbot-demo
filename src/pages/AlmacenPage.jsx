@@ -50,9 +50,8 @@ export default function AlmacenPage() {
         </div>
         <div style={{ display: "flex", gap: "12px" }}>
           <button
-            className="btn-primary"
+            className="btn-secondary"
             onClick={() => setShowInvoiceUploader(true)}
-            style={{ background: "#f59e0b" }}
           >
             📄 Cargar Factura
           </button>

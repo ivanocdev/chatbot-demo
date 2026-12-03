@@ -146,8 +146,8 @@ const InputGroup = styled.div`
 
     &:focus {
       outline: none;
-      border-color: #00a884;
-      box-shadow: 0 0 0 3px rgba(0, 168, 132, 0.1);
+      border-color: #008069;
+      box-shadow: 0 0 0 3px rgba(0, 128, 105, 0.12);
     }
 
     &:disabled {
@@ -164,7 +164,7 @@ const InputGroup = styled.div`
 const SubmitButton = styled.button`
   width: 100%;
   padding: 14px;
-  background: #00a884;
+  background: #008069;
   color: white;
   border: none;
   border-radius: 8px;
@@ -174,9 +174,9 @@ const SubmitButton = styled.button`
   transition: all 0.2s;
 
   &:hover:not(:disabled) {
-    background: #008c6f;
+    background: #006b58;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 168, 132, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 128, 105, 0.3);
   }
 
   &:disabled {
@@ -204,13 +204,13 @@ const DemoButton = styled.button`
   margin-top: 12px;
   padding: 12px;
   border-radius: 10px;
-  border: 1px dashed #25d366;
-  background: rgba(37, 211, 102, 0.08);
-  color: #128c7e;
+  border: 1px dashed #00a884;
+  background: #e8f5f1;
+  color: #00594a;
   font-weight: 600;
   cursor: pointer;
   &:hover:not(:disabled) {
-    background: rgba(37, 211, 102, 0.16);
+    background: #d3eee5;
   }
   &:disabled {
     opacity: 0.6;

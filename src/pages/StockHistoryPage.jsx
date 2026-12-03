@@ -135,7 +135,7 @@ export default function StockHistoryPage() {
                           <td className="entry-id">#{entry.id}</td>
                           <td>
                             <strong
-                              style={{ fontSize: "16px", color: "#3b82f6" }}
+                              style={{ fontSize: "15px", color: "#111827" }}
                             >
                               {entry.cantidad} cajas
                             </strong>

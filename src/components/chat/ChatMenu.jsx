@@ -37,7 +37,7 @@ export default function ChatMenu({ user, onUserBlocked }) {
         : `${user.name || user.phone} no podrá enviar mensajes`,
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: isBlocked ? "#3085d6" : "#d33",
+      confirmButtonColor: isBlocked ? "#008069" : "#d33",
       cancelButtonColor: "#6b7280",
       confirmButtonText: `Sí, ${action}`,
       cancelButtonText: "Cancelar",
