@@ -53,7 +53,15 @@ export class DemoStore {
     if (this.storage) {
       try {
         const raw = this.storage.getItem(this.storageKey)
-        if (raw) return JSON.parse(raw)
+        if (raw) {
+          // Una copia guardada antes de que existiera una tabla nueva del
+          // seed no la trae: se completa para que la app no falle.
+          const saved = JSON.parse(raw)
+          for (const table of Object.keys(this.seed)) {
+            if (!(table in saved)) saved[table] = clone(this.seed[table])
+          }
+          return saved
+        }
       } catch {
         // Corrupted snapshot: fall back to the seed.
       }

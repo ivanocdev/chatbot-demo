@@ -192,3 +192,25 @@ describe('rpc', () => {
     expect((await client.rpc('nope')).error).toBeTruthy()
   })
 })
+
+describe('persistencia', () => {
+  it('completa con el seed las tablas que no traía una copia guardada', async () => {
+    const data = {}
+    const fakeStorage = {
+      getItem: (k) => data[k] ?? null,
+      setItem: (k, v) => { data[k] = v },
+      removeItem: (k) => { delete data[k] },
+    }
+    globalThis.window = { localStorage: fakeStorage }
+    try {
+      data['demo-test'] = JSON.stringify({ oficinas: [{ id: 9, nombre: 'Guardada' }] })
+      const client = createDemoClient({ seed: seed(), storageKey: 'demo-test', latency: [0, 0] })
+      const { data: oficinas } = await client.from('oficinas').select('*')
+      const { data: clientes } = await client.from('clientes').select('*')
+      expect(oficinas).toEqual([{ id: 9, nombre: 'Guardada' }])
+      expect(clientes).toHaveLength(1)
+    } finally {
+      delete globalThis.window
+    }
+  })
+})
