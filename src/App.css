@@ -1986,7 +1986,11 @@ textarea {
   font-size: 16px;
   font-weight: 600;
   color: var(--pb-primary-strong);
-  text-transform: capitalize;
+}
+
+/* Solo la primera letra: "Domingo, 20 de diciembre de 2026" */
+.preview-date::first-letter {
+  text-transform: uppercase;
 }
 
 /* Botón deshabilitado mejorado */
