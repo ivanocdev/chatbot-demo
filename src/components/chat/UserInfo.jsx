@@ -1,6 +1,7 @@
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
 import { ArrowLeft } from "lucide-react";
+import { formatTelefono } from "../../utils/telefono";
 
 export default function UserInfo({ user, onBack }) {
   if (!user) {
@@ -28,7 +29,7 @@ export default function UserInfo({ user, onBack }) {
       </div>
       <div className="user-details">
         <h2>{user.name || "Usuario sin nombre"}</h2>
-        <p className="user-phone">{user.phone}</p>
+        <p className="user-phone">{formatTelefono(user.phone)}</p>
         {user.last_seen_at && (
           <p className="user-last-seen">
             Ultima actividad:{" "}

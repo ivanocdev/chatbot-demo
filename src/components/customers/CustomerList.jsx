@@ -4,6 +4,7 @@ import { deleteCustomer } from "../../services/customerService";
 import Swal from "sweetalert2";
 import { CalendarDays, Pencil, Trash2, Users } from "lucide-react";
 import { parseFechaLocal } from "../../utils/fechas";
+import { formatTelefono } from "../../utils/telefono";
 
 export default function CustomerList({ customers, loading, onEdit, onDelete }) {
   const handleDelete = async (customer) => {
@@ -37,19 +38,6 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
         text: error.message,
       });
     }
-  };
-
-  const formatPhone = (phone) => {
-    if (!phone) return "-";
-    // WhatsApp sends Mexican numbers as 521XXXXXXXXXX; show them as +52 XXX XXX XXXX
-    if (phone.startsWith("521")) {
-      const number = phone.substring(3);
-      return `+52 ${number.substring(0, 3)} ${number.substring(
-        3,
-        6
-      )} ${number.substring(6)}`;
-    }
-    return phone;
   };
 
   const getFrequencyBadge = (frequency) => {
@@ -114,7 +102,7 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                     </div>
                   </td>
                   <td className="customer-phone">
-                    {formatPhone(customer.phone)}
+                    {formatTelefono(customer.phone)}
                   </td>
                   <td>
                     {customer.metadata?.startDate ? (

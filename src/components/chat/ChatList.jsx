@@ -1,5 +1,6 @@
 import ChatMenu from "./ChatMenu";
 import { formatoHoraChat } from "../../utils/fechas";
+import { formatTelefono } from "../../utils/telefono";
 
 export default function ChatList({
   users,
@@ -68,7 +69,7 @@ export default function ChatList({
                       </time>
                     )}
                   </div>
-                  <p className="chat-phone">{user.phone}</p>
+                  <p className="chat-phone">{formatTelefono(user.phone)}</p>
                 </div>
               </div>
 
