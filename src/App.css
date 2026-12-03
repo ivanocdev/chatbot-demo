@@ -3596,9 +3596,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   }
 }
 
-/* Móvil: tablas con scroll horizontal en lugar de partir teléfonos,
-   fechas y nombres en varias líneas */
-@media (max-width: 768px) {
+/* Tablet y móvil: tablas con scroll horizontal en lugar de partir
+   teléfonos, fechas y nombres en varias líneas */
+@media (max-width: 1024px) {
   .customers-table td,
   .tickets-table td,
   .entries-table td,
@@ -3607,6 +3607,9 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   .entries-table th {
     white-space: nowrap;
   }
+}
+
+@media (max-width: 768px) {
 
   .page-actions {
     width: 100%;
