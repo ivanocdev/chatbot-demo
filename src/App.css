@@ -326,14 +326,16 @@ textarea {
   color: #6b7280;
 }
 
+/* Un solo scroll por página: el de .main-content. El encabezado queda
+   fijo arriba (sticky) y el contenido ya no se desplaza dentro de una
+   caja con su propia barra. */
 .customers-page,
 .dashboard-page,
 .promotions-page,
 .stock-history-page {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
 }
 
 .customers-list,
@@ -341,8 +343,6 @@ textarea {
 .promotions-list,
 .form-container,
 .stock-history-content {
-  flex: 1;
-  overflow-y: auto;
   padding: 24px 40px;
 }
 
@@ -540,7 +540,7 @@ textarea {
 }
 
 .dashboard-content {
-  padding: 0 40px;
+  padding: 0 40px 40px;
 }
 
 /* Recent Tickets */
@@ -1732,7 +1732,7 @@ textarea {
   }
 
   .dashboard-content {
-    padding: 0 20px;
+    padding: 0 20px 20px;
   }
 
   .promotions-list {
