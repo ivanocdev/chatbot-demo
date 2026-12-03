@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { getStockEntriesByProduct } from "../services/almacenService";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, PackageOpen } from "lucide-react";
 
 export default function StockHistoryPage() {
   const { productId } = useParams();
@@ -87,7 +87,7 @@ export default function StockHistoryPage() {
           }}
         >
           <div>
-            <h1>📊 Historial de Entradas</h1>
+            <h1>Historial de Entradas</h1>
             <p className="page-subtitle">{product.nombre_product}</p>
           </div>
           <button
@@ -104,7 +104,9 @@ export default function StockHistoryPage() {
       <div className="stock-history-content">
         {entries.length === 0 ? (
           <div className="empty-state">
-            <div className="empty-icon">📦</div>
+            <div className="empty-icon">
+              <PackageOpen size={56} strokeWidth={1.5} aria-hidden="true" />
+            </div>
             <h2>Sin entradas registradas</h2>
             <p>Aun no hay entradas de stock para este producto</p>
           </div>
@@ -113,7 +115,7 @@ export default function StockHistoryPage() {
             {Object.keys(groupedBySabor).map((saborNombre) => (
               <div key={saborNombre} className="sabor-section">
                 <div className="sabor-section-header">
-                  <h3>🍊 {saborNombre}</h3>
+                  <h3>{saborNombre}</h3>
                   <span className="total-badge">
                     Total: {getTotalPorSabor(saborNombre)} cajas
                   </span>

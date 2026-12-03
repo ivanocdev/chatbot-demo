@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import { ChevronDown, X } from "lucide-react";
 
 export default function SaboresPopover({ saboresData, productoNombre }) {
   const [showPopover, setShowPopover] = useState(false);
@@ -60,28 +61,31 @@ export default function SaboresPopover({ saboresData, productoNombre }) {
 
   return (
     <div className="sabores-popover-container" ref={containerRef}>
-      <div
+      <button
+        type="button"
         className="sabores-trigger"
         onClick={() => setShowPopover(!showPopover)}
         title="Ver sabores disponibles"
+        aria-expanded={showPopover}
       >
-        <span className="sabores-icon">🍊</span>
         <span className="sabores-count">{totalSabores}</span>
-      </div>
+        <span>{totalSabores === 1 ? "sabor" : "sabores"}</span>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
 
       {showPopover && (
         <div ref={popoverRef} className="sabores-popover-box">
           <div className="sabores-popover-header">
             <div className="popover-title">
-              <span>🍊</span>
               <strong>{productoNombre}</strong>
             </div>
             <button
               className="popover-close-btn"
               onClick={() => setShowPopover(false)}
               title="Cerrar"
+              aria-label="Cerrar"
             >
-              ✕
+              <X size={14} aria-hidden="true" />
             </button>
           </div>
 
@@ -108,7 +112,7 @@ export default function SaboresPopover({ saboresData, productoNombre }) {
                 </div>
                 <div className="sabor-stats">
                   <span className="sabor-stock">
-                    📦 <strong>{sabor.stock}</strong>
+                    <strong>{sabor.stock}</strong> cajas
                   </span>
                 </div>
               </div>

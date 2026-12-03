@@ -2,6 +2,7 @@ import { deleteProduct } from "../../services/productService";
 import Swal from "sweetalert2";
 import SaboresPopover from "./SaboresPopover";
 import { useNavigate } from "react-router-dom";
+import { History, Pencil, Trash2, PackageOpen } from "lucide-react";
 
 export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
   const navigate = useNavigate();
@@ -57,12 +58,14 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
   return (
     <div className="customers-list">
       <div className="section-header">
-        <h2>📦 Inventario ({almacen.length})</h2>
+        <h2>Inventario ({almacen.length})</h2>
       </div>
 
       {almacen.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-icon">📦</div>
+          <div className="empty-icon">
+            <PackageOpen size={56} strokeWidth={1.5} aria-hidden="true" />
+          </div>
           <h2>No hay productos registrados</h2>
           <p>Comienza agregando tu primer producto</p>
         </div>
@@ -125,22 +128,25 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
                           className="btn-action"
                           onClick={() => handleShowHistory(product)}
                           title="Ver historial de entradas"
+                          aria-label="Ver historial de entradas"
                         >
-                          📊
+                          <History size={16} aria-hidden="true" />
                         </button>
                         <button
                           className="btn-action"
                           onClick={() => onEdit(product)}
                           title="Editar producto"
+                          aria-label="Editar producto"
                         >
-                          ✏️
+                          <Pencil size={16} aria-hidden="true" />
                         </button>
                         <button
                           className="btn-action danger"
                           onClick={() => handleDelete(product)}
                           title="Eliminar producto"
+                          aria-label="Eliminar producto"
                         >
-                          🗑️
+                          <Trash2 size={16} aria-hidden="true" />
                         </button>
                       </div>
                     </td>

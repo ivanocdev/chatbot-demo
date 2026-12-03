@@ -354,6 +354,20 @@ textarea {
 }
 
 /* Buttons */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 .btn-primary {
   background: var(--pb-primary);
   color: white;
@@ -407,17 +421,24 @@ textarea {
 .btn-action {
   background: transparent;
   border: 1px solid #e5e7eb;
-  padding: 4px 6px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border-radius: 6px;
   font-size: 13px;
   cursor: pointer;
   transition: all 0.2s;
-  color: #374151;
+  color: #4b5563;
 }
 
 .btn-action:hover {
-  background: #f9fafb;
-  border-color: #d1d5db;
+  background: var(--pb-primary-soft);
+  border-color: #bfe5d8;
+  color: var(--pb-primary);
 }
 
 .btn-action.danger:hover {
@@ -1427,9 +1448,10 @@ textarea {
 }
 
 .empty-icon {
+  display: flex;
   font-size: 80px;
   margin-bottom: 20px;
-  opacity: 0.5;
+  color: #9ca3af;
 }
 
 .empty-state h2 {
@@ -2630,10 +2652,14 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: 6px 10px;
   background: var(--pb-primary-soft);
   border: 1px solid #bfe5d8;
   border-radius: 8px;
+  color: var(--pb-primary-strong);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition: all 0.2s;
   user-select: none;

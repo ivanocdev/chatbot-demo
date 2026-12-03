@@ -5,6 +5,7 @@ import AlmacenList from "../components/almacen/AlmacenList";
 import { useAlmacen } from "../hooks/useAlmacen";
 import Modal from "../components/common/Modal";
 import InvoiceUploader from "../components/almacen/InvoiceUploader";
+import { FileUp, PackagePlus, Plus } from "lucide-react";
 
 export default function AlmacenPage() {
   const [showProductForm, setShowProductForm] = useState(false);
@@ -48,24 +49,27 @@ export default function AlmacenPage() {
             Gestiona productos, sabores y control de inventario
           </p>
         </div>
-        <div style={{ display: "flex", gap: "12px" }}>
+        <div className="page-actions">
           <button
             className="btn-secondary"
             onClick={() => setShowInvoiceUploader(true)}
           >
-            📄 Cargar Factura
+            <FileUp size={18} aria-hidden="true" />
+            Cargar Factura
           </button>
           <button
             className="btn-secondary"
             onClick={() => setShowEntryForm(true)}
           >
-            📥 Registrar Entrada
+            <PackagePlus size={18} aria-hidden="true" />
+            Registrar Entrada
           </button>
           <button
             className="btn-primary"
             onClick={() => setShowProductForm(true)}
           >
-            ➕ Nuevo Producto
+            <Plus size={18} aria-hidden="true" />
+            Nuevo Producto
           </button>
         </div>
       </div>
