@@ -3084,6 +3084,13 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
   animation: pageSlideIn 0.3s ease-out;
 }
 
+/* En la página ya hace scroll el contenido; sin un segundo scroll anidado */
+.stock-history-page .sabores-sections {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
 .btn-back {
   display: inline-flex;
   align-items: center;
@@ -3147,6 +3154,7 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
 }
 
 .sabor-section {
+  flex-shrink: 0;
   background: white;
   border: 2px solid #e5e7eb;
   border-radius: 12px;
