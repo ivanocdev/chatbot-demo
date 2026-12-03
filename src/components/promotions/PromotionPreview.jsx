@@ -3,7 +3,7 @@ import { Lightbulb } from "lucide-react";
 export default function PromotionPreview({ data }) {
   return (
     <div className="promotion-preview">
-      <h3>Vista Previa</h3>
+      <h3>Vista previa</h3>
       <p className="preview-subtitle">Así se verá tu promoción en WhatsApp</p>
 
       <div className="whatsapp-preview">

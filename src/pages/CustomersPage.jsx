@@ -45,7 +45,7 @@ export default function CustomersPage() {
         </div>
         <button className="btn-primary" onClick={() => setShowForm(!showForm)}>
           {showForm ? <X size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
-          {showForm ? "Cancelar" : "Nuevo Cliente"}
+          {showForm ? "Cancelar" : "Nuevo cliente"}
         </button>
       </div>
 

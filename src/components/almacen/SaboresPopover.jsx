@@ -106,7 +106,7 @@ export default function SaboresPopover({ saboresData, productoNombre }) {
                     {sabor.stock === 0
                       ? "Agotado"
                       : sabor.stock < 20
-                      ? "Stock Bajo"
+                      ? "Stock bajo"
                       : "Disponible"}
                   </span>
                 </div>

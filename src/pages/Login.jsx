@@ -45,7 +45,7 @@ export default function Login() {
 
         <form onSubmit={handleSubmit}>
           <InputGroup>
-            <label>Correo Electrónico</label>
+            <label>Correo electrónico</label>
             <input
               type="email"
               name="email"
@@ -71,7 +71,7 @@ export default function Login() {
           </InputGroup>
 
           <SubmitButton type="submit" disabled={loading}>
-            {loading ? "INGRESANDO..." : "INGRESAR"}
+            {loading ? "Ingresando..." : "Ingresar"}
           </SubmitButton>
         </form>
 

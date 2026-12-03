@@ -80,10 +80,10 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
             <thead>
               <tr>
                 <th>Nombre</th>
-                <th>Telefono</th>
-                <th>Fecha de Inicio</th>
+                <th>Teléfono</th>
+                <th>Fecha de inicio</th>
                 <th>Frecuencia</th>
-                <th>Próximo Corte</th>
+                <th>Próximo corte</th>
                 <th>Registrado</th>
                 <th>Acciones</th>
               </tr>

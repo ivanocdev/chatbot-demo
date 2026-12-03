@@ -44,7 +44,7 @@ export default function AlmacenPage() {
     <div className="customers-page">
       <div className="page-header">
         <div>
-          <h1>Almacen</h1>
+          <h1>Almacén</h1>
           <p className="page-subtitle">
             Gestiona productos, sabores y control de inventario
           </p>
@@ -55,21 +55,21 @@ export default function AlmacenPage() {
             onClick={() => setShowInvoiceUploader(true)}
           >
             <FileUp size={18} aria-hidden="true" />
-            Cargar Factura
+            Cargar factura
           </button>
           <button
             className="btn-secondary"
             onClick={() => setShowEntryForm(true)}
           >
             <PackagePlus size={18} aria-hidden="true" />
-            Registrar Entrada
+            Registrar entrada
           </button>
           <button
             className="btn-primary"
             onClick={() => setShowProductForm(true)}
           >
             <Plus size={18} aria-hidden="true" />
-            Nuevo Producto
+            Nuevo producto
           </button>
         </div>
       </div>

@@ -67,9 +67,9 @@ export default function StockHistoryPage() {
     return (
       <div className="page-container">
         <div className="error-container">
-          <h1>Producto vacio</h1>
+          <h1>Producto vacío</h1>
           <button className="btn-primary" onClick={() => navigate("/almacen")}>
-            Volver al Almacen
+            Volver al almacén
           </button>
         </div>
       </div>
@@ -87,13 +87,13 @@ export default function StockHistoryPage() {
           }}
         >
           <div>
-            <h1>Historial de Entradas</h1>
+            <h1>Historial de entradas</h1>
             <p className="page-subtitle">{product.nombre_product}</p>
           </div>
           <button
             className="btn-back"
             onClick={() => navigate("/almacen")}
-            title="Volver al almacen"
+            title="Volver al almacén"
           >
             <ArrowLeft size={20} />
             <span>Volver</span>
@@ -108,7 +108,7 @@ export default function StockHistoryPage() {
               <PackageOpen size={56} strokeWidth={1.5} aria-hidden="true" />
             </div>
             <h2>Sin entradas registradas</h2>
-            <p>Aun no hay entradas de stock para este producto</p>
+            <p>Aún no hay entradas de stock para este producto</p>
           </div>
         ) : (
           <div className="sabores-sections">
@@ -127,7 +127,7 @@ export default function StockHistoryPage() {
                       <tr>
                         <th>#</th>
                         <th>Cantidad</th>
-                        <th>Fecha de Entrada</th>
+                        <th>Fecha de entrada</th>
                         <th>Registrado</th>
                       </tr>
                     </thead>

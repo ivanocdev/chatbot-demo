@@ -27,7 +27,7 @@ export default function Sidebar({ mobileOpen = false, onMobileClose = () => {} }
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
     { id: "chats", label: "Conversaciones", icon: MessageCircle, path: "/chats" },
     { id: "customers", label: "Clientes", icon: Users, path: "/customers" },
-    { id: "almacen", label: "Almacen", icon: Package, path: "/almacen" },
+    { id: "almacen", label: "Almacén", icon: Package, path: "/almacen" },
     { id: "promotions", label: "Promociones", icon: Megaphone, path: "/promotions" },
   ];
 

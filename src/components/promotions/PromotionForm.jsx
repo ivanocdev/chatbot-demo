@@ -39,11 +39,11 @@ export default function PromotionForm({ onClose }) {
   return (
     <div className="promotion-form-wrapper">
       <div className="form-section">
-        <h2>Crear Nueva Promoción</h2>
+        <h2>Crear nueva promoción</h2>
 
         <form onSubmit={handleSubmit} className="promotion-form">
           <div className="form-group">
-            <label htmlFor="title">Título de la Promoción</label>
+            <label htmlFor="title">Título de la promoción</label>
             <input
               type="text"
               id="title"
@@ -57,7 +57,7 @@ export default function PromotionForm({ onClose }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="image">Imagen de la Promocion</label>
+            <label htmlFor="image">Imagen de la promoción</label>
             <div className="image-upload">
               <input
                 type="file"
@@ -87,11 +87,11 @@ export default function PromotionForm({ onClose }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="message">Mensaje de la Promoción</label>
+            <label htmlFor="message">Mensaje de la promoción</label>
             <textarea
               id="message"
               rows="6"
-              placeholder="Ej: ❗En la compra de 1 paquete de jugosa llevate el segundo completamente gratis ❗🤩"
+              placeholder="Ej: ❗En la compra de 1 paquete de jugosa llévate el segundo completamente gratis ❗🤩"
               value={formData.message}
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
@@ -107,7 +107,7 @@ export default function PromotionForm({ onClose }) {
             </button>
             <button type="submit" className="btn-primary">
               <Save size={16} aria-hidden="true" />
-              Guardar Promoción
+              Guardar promoción
             </button>
           </div>
         </form>

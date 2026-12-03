@@ -120,13 +120,13 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>{customer ? "Editar Cliente" : "Nuevo Cliente"}</h2>
+        <h2>{customer ? "Editar cliente" : "Nuevo cliente"}</h2>
 
         {error && <div className="form-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="customer-form">
           <div className="form-group">
-            <label htmlFor="name">Nombre del Cliente / Tienda *</label>
+            <label htmlFor="name">Nombre del cliente o tienda *</label>
             <input
               type="text"
               id="name"
@@ -140,7 +140,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="phone">Numero de Telefono *</label>
+            <label htmlFor="phone">Número de teléfono *</label>
             <div className="phone-input-container">
               <span className="phone-prefix">+52</span>
               <input
@@ -162,7 +162,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="startDate">Fecha de Inicio del Pedido *</label>
+            <label htmlFor="startDate">Fecha de inicio del pedido *</label>
             <input
               type="date"
               id="startDate"
@@ -190,7 +190,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               <div className="next-date-preview">
                 <div className="preview-label">
                   <CalendarDays size={14} aria-hidden="true" />
-                  Primer Pedido (Semanal)
+                  Primer pedido (semanal)
                 </div>
                 <div className="preview-date">
                   {parseFechaLocal(formData.startDate).toLocaleDateString("es-MX", {
@@ -204,7 +204,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               <div className="next-date-preview">
                 <div className="preview-label">
                   <CalendarDays size={14} aria-hidden="true" />
-                  Próximo Pedido (Semanal)
+                  Próximo pedido (semanal)
                 </div>
                 <div className="preview-date">
                   {parseFechaLocal(nextDate).toLocaleDateString("es-MX", {
@@ -236,8 +236,8 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               {loading
                 ? "Guardando..."
                 : customer
-                ? "Actualizar Cliente"
-                : "Guardar Cliente"}
+                ? "Actualizar cliente"
+                : "Guardar cliente"}
             </button>
           </div>
         </form>

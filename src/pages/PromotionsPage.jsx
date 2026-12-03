@@ -18,7 +18,7 @@ export default function PromotionsPage() {
         </div>
         <button className="btn-primary" onClick={() => setShowForm(!showForm)}>
           {showForm ? <X size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
-          {showForm ? "Cancelar" : "Nueva Promoción"}
+          {showForm ? "Cancelar" : "Nueva promoción"}
         </button>
       </div>
 

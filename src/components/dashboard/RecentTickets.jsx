@@ -49,7 +49,7 @@ export default function RecentTickets() {
   return (
     <div className="recent-tickets">
       <div className="section-header">
-        <h2>Tickets Recientes</h2>
+        <h2>Tickets recientes</h2>
         <button className="btn-text">Ver todos →</button>
       </div>
 

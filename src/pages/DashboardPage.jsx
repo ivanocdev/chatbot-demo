@@ -7,14 +7,14 @@ import { Wallet, MessageCircle, Megaphone } from "lucide-react";
 export default function DashboardPage() {
   const [stats, setStats] = useState([
     {
-      title: "Ventas Totales",
+      title: "Ventas totales",
       value: "0",
       icon: Wallet,
       trend: "",
       trendUp: true,
     },
     {
-      title: "Conversaciones Activas",
+      title: "Conversaciones activas",
       value: "0",
       icon: MessageCircle,
       trend: "",
@@ -28,7 +28,7 @@ export default function DashboardPage() {
       trendUp: false,
     },*/
     {
-      title: "Promociones Activas",
+      title: "Promociones activas",
       value: "0",
       icon: Megaphone,
       trend: "",
@@ -46,21 +46,21 @@ export default function DashboardPage() {
       const data = await getSalesStats();
       setStats([
         {
-          title: "Ventas Totales",
+          title: "Ventas totales",
           value: `$${data.totalSales.toLocaleString()}`,
           icon: Wallet,
           trend: `${data.salesCount} ventas`,
           trendUp: true,
         },
         {
-          title: "Conversaciones Activas",
+          title: "Conversaciones activas",
           value: String(data.activeChats),
           icon: MessageCircle,
-          trend: "Ultimo mes",
+          trend: "Último mes",
           trendUp: true,
         },
         {
-          title: "Promociones Activas",
+          title: "Promociones activas",
           value: String(data.activePromotions),
           icon: Megaphone,
           trend: "+2",

@@ -48,7 +48,7 @@ export default function PromotionsList() {
 
   return (
     <div className="promotions-list">
-      <h2>Promociones Creadas</h2>
+      <h2>Promociones creadas</h2>
 
       <div className="promotions-grid">
         {promotions.map((promo) => (

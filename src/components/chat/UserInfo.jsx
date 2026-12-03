@@ -32,7 +32,7 @@ export default function UserInfo({ user, onBack }) {
         <p className="user-phone">{formatTelefono(user.phone)}</p>
         {user.last_seen_at && (
           <p className="user-last-seen">
-            Ultima actividad:{" "}
+            Última actividad:{" "}
             {formatDistanceToNow(new Date(user.last_seen_at), {
               addSuffix: true,
               locale: es,

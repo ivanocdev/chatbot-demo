@@ -139,7 +139,7 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
 
   return (
     <div className="invoice-uploader-wrapper">
-      <h2>Cargar Factura PDF</h2>
+      <h2>Cargar factura PDF</h2>
 
       <div className="upload-section">
         <div className="pdf-upload-area">
@@ -190,7 +190,7 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
           onClick={handleRegister}
           disabled={!extractedData || isProcessing}
         >
-          {isProcessing ? "Registrando..." : "Registrar Entradas"}
+          {isProcessing ? "Registrando..." : "Registrar entradas"}
         </button>
       </div>
     </div>

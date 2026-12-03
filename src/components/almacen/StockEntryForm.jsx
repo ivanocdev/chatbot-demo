@@ -69,7 +69,7 @@ export default function StockEntryForm({
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>Registrar Entrada de Stock</h2>
+        <h2>Registrar entrada de stock</h2>
 
         <form onSubmit={handleSubmit} className="customer-form">
           <div className="form-group">
@@ -121,7 +121,7 @@ export default function StockEntryForm({
           </div>
 
           <div className="form-group">
-            <label htmlFor="cantidad">Cantidad de Cajas *</label>
+            <label htmlFor="cantidad">Cantidad de cajas *</label>
             <input
               type="number"
               id="cantidad"
@@ -134,7 +134,7 @@ export default function StockEntryForm({
               required
             />
             <small className="input-hint">
-              Numero de cajas que ingresan al almacen
+              Número de cajas que ingresan al almacén
             </small>
           </div>
 
@@ -152,7 +152,7 @@ export default function StockEntryForm({
               className="btn-primary"
               disabled={loading || !isFormValid()}
             >
-              {loading ? "Registrando..." : "Registrar Entrada"}
+              {loading ? "Registrando..." : "Registrar entrada"}
             </button>
           </div>
         </form>

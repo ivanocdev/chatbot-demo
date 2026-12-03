@@ -217,13 +217,13 @@ export default function ProductForm({
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>{product ? "Editar Producto" : "Nuevo Producto"}</h2>
+        <h2>{product ? "Editar producto" : "Nuevo producto"}</h2>
 
         {error && <div className="form-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="customer-form">
           <div className="form-group">
-            <label htmlFor="nombre_product">Nombre del Producto *</label>
+            <label htmlFor="nombre_product">Nombre del producto *</label>
             <input
               type="text"
               id="nombre_product"
@@ -238,7 +238,7 @@ export default function ProductForm({
 
           <div className="form-row">
             <div className="form-group">
-              <label htmlFor="prc_menudeo">Precio de Menudeo ($) *</label>
+              <label htmlFor="prc_menudeo">Precio de menudeo ($) *</label>
               <input
                 type="number"
                 id="prc_menudeo"
@@ -254,7 +254,7 @@ export default function ProductForm({
             </div>
 
             <div className="form-group">
-              <label htmlFor="cant_paquete">Piezas por Caja *</label>
+              <label htmlFor="cant_paquete">Piezas por caja *</label>
               <input
                 type="number"
                 id="cant_paquete"
@@ -356,7 +356,7 @@ export default function ProductForm({
                   className="btn-primary"
                   onClick={handleCreateNewSabor}
                 >
-                  Crear Sabor
+                  Crear sabor
                 </button>
               </div>
             </div>
@@ -380,8 +380,8 @@ export default function ProductForm({
               {loading
                 ? "Guardando..."
                 : product
-                ? "Actualizar Producto"
-                : "Guardar Producto"}
+                ? "Actualizar producto"
+                : "Guardar producto"}
             </button>
           </div>
         </form>

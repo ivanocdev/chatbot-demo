@@ -49,7 +49,7 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
       <div className="customers-list">
         <div className="loading-state">
           <div className="spinner"></div>
-          <p>Cargando almacen...</p>
+          <p>Cargando almacén...</p>
         </div>
       </div>
     );
@@ -75,8 +75,8 @@ export default function AlmacenList({ almacen, loading, onEdit, onDelete }) {
             <thead>
               <tr>
                 <th>Producto</th>
-                <th>Precio Menudeo</th>
-                <th>Piezas/Caja</th>
+                <th>Precio menudeo</th>
+                <th>Piezas/caja</th>
                 <th>Sabores</th>
                 <th style={{ textAlign: "center" }}>Entradas</th>
                 <th style={{ textAlign: "center" }}>Total</th>
