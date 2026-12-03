@@ -3635,3 +3635,129 @@ input[type="date"]::-webkit-calendar-picker-indicator:hover {
     width: 100%;
   }
 }
+
+/* ── Formulario de producto compacto: cabe sin scroll en una laptop ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.product-main-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+.form-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-group .form-group-header label {
+  margin-bottom: 0;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--pb-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-link:hover {
+  background: var(--pb-primary-soft);
+}
+
+.form-group .input-hint {
+  margin-top: -2px;
+}
+
+/* La cuadrícula de sabores crece con su contenido (sin caja con scroll) */
+.sabores-grid,
+.modal-content .sabores-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px;
+  max-height: none;
+  overflow: visible;
+}
+
+.sabor-checkbox {
+  padding: 8px 12px;
+}
+
+.new-sabor-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-left: none;
+}
+
+.new-sabor-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.new-sabor-form .btn-primary,
+.new-sabor-form .btn-secondary {
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .product-main-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-main-row > .form-group:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sabores-grid,
+  .modal-content .sabores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .new-sabor-form {
+    flex-wrap: wrap;
+  }
+
+  .new-sabor-form input {
+    flex-basis: 100%;
+  }
+
+  .new-sabor-form .btn-primary,
+  .new-sabor-form .btn-secondary {
+    flex: 1;
+  }
+}
+
+/* ── Modales sin scroll interno: si una ventana es más alta que la
+   pantalla se desplaza el fondo completo, nunca una caja dentro ── */
+.modal-container,
+.modal-overlay .modal-container {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}

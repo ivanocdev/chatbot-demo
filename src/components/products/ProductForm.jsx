@@ -222,21 +222,22 @@ export default function ProductForm({
         {error && <div className="form-error">{error}</div>}
 
         <form onSubmit={handleSubmit} className="customer-form">
-          <div className="form-group">
-            <label htmlFor="nombre_product">Nombre del producto *</label>
-            <input
-              type="text"
-              id="nombre_product"
-              placeholder="Ej: Néctar 250 ml"
-              value={formData.nombre_product}
-              onChange={(e) =>
-                setFormData({ ...formData, nombre_product: e.target.value })
-              }
-              required
-            />
-          </div>
+          {/* Nombre, precio y piezas en una sola fila */}
+          <div className="product-main-row">
+            <div className="form-group">
+              <label htmlFor="nombre_product">Nombre del producto *</label>
+              <input
+                type="text"
+                id="nombre_product"
+                placeholder="Ej: Néctar 250 ml"
+                value={formData.nombre_product}
+                onChange={(e) =>
+                  setFormData({ ...formData, nombre_product: e.target.value })
+                }
+                required
+              />
+            </div>
 
-          <div className="form-row">
             <div className="form-group">
               <label htmlFor="prc_menudeo">Precio de menudeo ($) *</label>
               <input
@@ -270,7 +271,55 @@ export default function ProductForm({
           </div>
 
           <div className="form-group">
-            <label>Sabores disponibles *</label>
+            <div className="form-group-header">
+              <label>Sabores disponibles *</label>
+              {!showNewSaborForm && (
+                <button
+                  type="button"
+                  className="btn-link"
+                  onClick={() => setShowNewSaborForm(true)}
+                >
+                  <Plus size={14} aria-hidden="true" />
+                  Agregar sabor
+                </button>
+              )}
+            </div>
+            <small className="input-hint">
+              Selecciona al menos un sabor; el código es el que aparece en la
+              factura del proveedor.
+            </small>
+
+            {showNewSaborForm && (
+            <div className="new-sabor-form">
+              <label htmlFor="newSabor" className="sr-only">
+                Nombre del nuevo sabor
+              </label>
+              <input
+                type="text"
+                id="newSabor"
+                placeholder="Nombre del nuevo sabor, ej: TAMARINDO"
+                value={newSaborName}
+                onChange={(e) => setNewSaborName(e.target.value.toUpperCase())}
+              />
+              <button
+                type="button"
+                className="btn-secondary"
+                onClick={() => {
+                  setShowNewSaborForm(false);
+                  setNewSaborName("");
+                }}
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={handleCreateNewSabor}
+              >
+                Crear sabor
+              </button>
+            </div>
+            )}
 
             <div className="sabores-grid">
               {saboresDisponibles.map((sabor) => {
@@ -312,55 +361,7 @@ export default function ProductForm({
               })}
             </div>
 
-            <small className="input-hint">
-              Selecciona al menos un sabor para este producto
-            </small>
           </div>
-
-          {!showNewSaborForm ? (
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => setShowNewSaborForm(true)}
-            >
-              <Plus size={16} aria-hidden="true" />
-              Agregar nuevo sabor
-            </button>
-          ) : (
-            <div className="new-sabor-form">
-              <div className="form-group">
-                <label htmlFor="newSabor">Nombre del nuevo sabor</label>
-                <input
-                  type="text"
-                  id="newSabor"
-                  placeholder="Ej: TAMARINDO"
-                  value={newSaborName}
-                  onChange={(e) =>
-                    setNewSaborName(e.target.value.toUpperCase())
-                  }
-                />
-              </div>
-              <div className="form-actions">
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => {
-                    setShowNewSaborForm(false);
-                    setNewSaborName("");
-                  }}
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  className="btn-primary"
-                  onClick={handleCreateNewSabor}
-                >
-                  Crear sabor
-                </button>
-              </div>
-            </div>
-          )}
 
           <div className="form-actions" style={{ marginTop: "24px" }}>
             <button
