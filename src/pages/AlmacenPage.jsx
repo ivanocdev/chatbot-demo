@@ -84,6 +84,7 @@ export default function AlmacenPage() {
           saboresDisponibles={sabores}
           onClose={handleCloseProductForm}
           onSuccess={handleSuccess}
+          onSaborCreated={refreshAlmacen}
         />
       </Modal>
 

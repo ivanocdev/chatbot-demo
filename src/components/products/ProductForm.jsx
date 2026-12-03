@@ -16,6 +16,7 @@ export default function ProductForm({
   saboresDisponibles,
   onClose,
   onSuccess,
+  onSaborCreated,
 }) {
   const [formData, setFormData] = useState({
     nombre_product: "",
@@ -78,7 +79,10 @@ export default function ProductForm({
     }
 
     try {
-      const newSabor = await createSabor({ nombre: newSaborName.trim() });
+      // Mismo formato que los sabores existentes ("Mango", "Piña")
+      const limpio = newSaborName.trim().toLocaleLowerCase("es-MX");
+      const nombre = limpio.charAt(0).toLocaleUpperCase("es-MX") + limpio.slice(1);
+      const newSabor = await createSabor({ nombre });
       Swal.fire({
         icon: "success",
         title: "Sabor creado",
@@ -89,7 +93,9 @@ export default function ProductForm({
       setSelectedSabores([...selectedSabores, newSabor.id]);
       setNewSaborName("");
       setShowNewSaborForm(false);
-      onSuccess(); // Recargar sabores
+      // Solo recarga la lista de sabores: el formulario sigue abierto con lo
+      // que el usuario ya había capturado (antes se cerraba el modal).
+      onSaborCreated?.();
     } catch (error) {
       Swal.fire({
         icon: "error",
@@ -297,9 +303,9 @@ export default function ProductForm({
               <input
                 type="text"
                 id="newSabor"
-                placeholder="Nombre del nuevo sabor, ej: TAMARINDO"
+                placeholder="Nombre del nuevo sabor, ej: Tamarindo"
                 value={newSaborName}
-                onChange={(e) => setNewSaborName(e.target.value.toUpperCase())}
+                onChange={(e) => setNewSaborName(e.target.value)}
               />
               <button
                 type="button"
