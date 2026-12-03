@@ -9,6 +9,7 @@ import {
   updateProductoSaborCodigo,
 } from "../../services/productService";
 import Swal from "sweetalert2";
+import { Plus, Save } from "lucide-react";
 
 export default function ProductForm({
   product,
@@ -216,7 +217,7 @@ export default function ProductForm({
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>{product ? "✏️ Editar Producto" : "➕ Nuevo Producto"}</h2>
+        <h2>{product ? "Editar Producto" : "Nuevo Producto"}</h2>
 
         {error && <div className="form-error">{error}</div>}
 
@@ -277,7 +278,10 @@ export default function ProductForm({
                 const codigoActual = saboresCodigos[sabor.id] || "";
 
                 return (
-                  <div key={sabor.id} className="sabor-checkbox-wrapper">
+                  <div
+                    key={sabor.id}
+                    className={`sabor-checkbox-wrapper ${isSelected ? "is-selected" : ""}`}
+                  >
                     <label className="sabor-checkbox">
                       <input
                         type="checkbox"
@@ -287,15 +291,21 @@ export default function ProductForm({
                       <span>{sabor.nombre}</span>
                     </label>
                     {isSelected && (
-                      <input
-                        type="text"
-                        className="sabor-codigo-input"
-                        placeholder="Código"
-                        value={codigoActual}
-                        onChange={(e) =>
-                          handleCodigoChange(sabor.id, e.target.value)
-                        }
-                      />
+                      <div className="sabor-codigo">
+                        <label htmlFor={`codigo-${sabor.id}`}>
+                          Código en factura
+                        </label>
+                        <input
+                          type="text"
+                          id={`codigo-${sabor.id}`}
+                          className="sabor-codigo-input"
+                          placeholder="Ej: 303"
+                          value={codigoActual}
+                          onChange={(e) =>
+                            handleCodigoChange(sabor.id, e.target.value)
+                          }
+                        />
+                      </div>
                     )}
                   </div>
                 );
@@ -313,7 +323,8 @@ export default function ProductForm({
               className="btn-secondary"
               onClick={() => setShowNewSaborForm(true)}
             >
-              ➕ Agregar nuevo sabor
+              <Plus size={16} aria-hidden="true" />
+              Agregar nuevo sabor
             </button>
           ) : (
             <div className="new-sabor-form">
@@ -365,11 +376,12 @@ export default function ProductForm({
               className="btn-primary"
               disabled={loading || !isFormValid()}
             >
+              {!loading && <Save size={16} aria-hidden="true" />}
               {loading
                 ? "Guardando..."
                 : product
-                ? "💾 Actualizar Producto"
-                : "💾 Guardar Producto"}
+                ? "Actualizar Producto"
+                : "Guardar Producto"}
             </button>
           </div>
         </form>

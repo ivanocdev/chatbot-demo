@@ -69,7 +69,7 @@ export default function StockEntryForm({
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>📦 Registrar Entrada de Stock</h2>
+        <h2>Registrar Entrada de Stock</h2>
 
         <form onSubmit={handleSubmit} className="customer-form">
           <div className="form-group">

@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import * as pdfjsLib from "pdfjs-dist/legacy/build/pdf";
 import { parseSupplierInvoice } from "../../utils/invoiceParser";
 import Swal from "sweetalert2";
+import { FileText } from "lucide-react";
 
 // Configurar worker correctamente
 pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js`;
@@ -138,7 +139,7 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
 
   return (
     <div className="invoice-uploader-wrapper">
-      <h2>📄 Cargar Factura PDF</h2>
+      <h2>Cargar Factura PDF</h2>
 
       <div className="upload-section">
         <div className="pdf-upload-area">
@@ -162,9 +163,11 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
               </div>
             ) : (
               <div className="upload-placeholder">
-                <span className="upload-icon">📄</span>
-                <p>Arrastra tu factura PDF aquí</p>
-                <p className="upload-hint">o haz clic para seleccionar</p>
+                <span className="upload-icon">
+                  <FileText size={48} strokeWidth={1.5} aria-hidden="true" />
+                </span>
+                <p>Selecciona tu factura en PDF</p>
+                <p className="upload-hint">Haz clic aquí para elegir el archivo</p>
                 <p className="upload-hint">Archivos PDF hasta 10MB</p>
               </div>
             )}
@@ -187,7 +190,7 @@ export default function InvoiceUploader({ onSuccess, onClose }) {
           onClick={handleRegister}
           disabled={!extractedData || isProcessing}
         >
-          {isProcessing ? "⏳ Registrando..." : "Registrar Entradas"}
+          {isProcessing ? "Registrando..." : "Registrar Entradas"}
         </button>
       </div>
     </div>
