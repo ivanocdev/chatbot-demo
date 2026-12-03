@@ -91,8 +91,10 @@ export default function DashboardPage() {
   return (
     <div className="dashboard-page">
       <div className="page-header">
-        <h1>Dashboard</h1>
-        <p className="page-subtitle">Resumen general de chatbot y ventas</p>
+        <div>
+          <h1>Dashboard</h1>
+          <p className="page-subtitle">Resumen general de chatbot y ventas</p>
+        </div>
       </div>
 
       <div className="stats-grid">
