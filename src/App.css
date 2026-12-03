@@ -881,6 +881,24 @@ textarea {
   background-color: white;
 }
 
+.chat-back-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin: 0 8px 0 -8px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #54656f;
+  cursor: pointer;
+}
+
+.chat-back-btn:hover {
+  background: #f0f2f5;
+}
+
 .user-info .user-avatar {
   width: 45px;
   height: 45px;
@@ -1659,15 +1677,18 @@ textarea {
     margin-left: 0;
   }
 
+  /* Chat en móvil: lista o conversación, una a la vez */
   .chat-list {
     width: 100%;
-    position: absolute;
-    left: 0;
-    z-index: 2;
   }
 
-  .chat-list.hidden {
+  .chat-page.has-selection .chat-list,
+  .chat-page:not(.has-selection) .chat-messages-container {
     display: none;
+  }
+
+  .chat-back-btn {
+    display: inline-flex;
   }
 
   .message-content {

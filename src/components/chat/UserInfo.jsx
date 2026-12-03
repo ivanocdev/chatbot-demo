@@ -1,7 +1,8 @@
 import { formatDistanceToNow } from "date-fns";
 import { es } from "date-fns/locale";
+import { ArrowLeft } from "lucide-react";
 
-export default function UserInfo({ user }) {
+export default function UserInfo({ user, onBack }) {
   if (!user) {
     return (
       <div className="user-info-empty">
@@ -12,6 +13,16 @@ export default function UserInfo({ user }) {
 
   return (
     <div className="user-info">
+      {onBack && (
+        <button
+          type="button"
+          className="chat-back-btn"
+          onClick={onBack}
+          aria-label="Volver a las conversaciones"
+        >
+          <ArrowLeft size={20} aria-hidden="true" />
+        </button>
+      )}
       <div className="user-avatar">
         {user.name ? user.name.charAt(0).toUpperCase() : user.phone.charAt(0)}
       </div>

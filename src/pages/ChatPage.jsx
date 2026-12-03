@@ -33,7 +33,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="chat-page">
+    <div className={`chat-page ${selectedUser ? "has-selection" : ""}`}>
       <ChatList
         users={users}
         selectedUser={selectedUser}
@@ -43,6 +43,7 @@ export default function ChatPage() {
       />
       <ChatMessages
         user={selectedUser}
+        onBack={() => setSelectedUser(null)}
         messages={messages}
         loading={loading && selectedUser !== null}
       />

@@ -5,7 +5,7 @@ import MessageBubble from "./MessageBubble";
 import UserInfo from "./UserInfo";
 import MessageInput from "./MessageInput";
 
-export default function ChatMessages({ user, messages, loading }) {
+export default function ChatMessages({ user, messages, loading, onBack }) {
   const messagesEndRef = useRef(null);
 
   const scrollToBottom = () => {
@@ -55,7 +55,7 @@ export default function ChatMessages({ user, messages, loading }) {
   return (
     <div className="chat-messages-container">
       <div className="chat-header">
-        <UserInfo user={user} />
+        <UserInfo user={user} onBack={onBack} />
       </div>
 
       <div className="messages-list">
