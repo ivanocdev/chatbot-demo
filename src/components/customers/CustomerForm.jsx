@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { createCustomer, updateCustomer } from "../../services/customerService";
+import { AlertCircle, CalendarDays, Save } from "lucide-react";
 
 export default function CustomerForm({ customer, onClose, onSuccess }) {
   const [formData, setFormData] = useState({
@@ -42,7 +43,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
     today.setHours(0, 0, 0, 0);
 
     if (selected <= today) {
-      setDateError("⚠️ La fecha de inicio debe ser posterior a hoy");
+      setDateError("La fecha de inicio debe ser posterior a hoy");
       return false;
     }
 
@@ -118,7 +119,7 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
   return (
     <div className="customer-form-wrapper">
       <div className="form-section">
-        <h2>{customer ? "✏️ Editar Cliente" : "➕ Nuevo Cliente"}</h2>
+        <h2>{customer ? "Editar Cliente" : "Nuevo Cliente"}</h2>
 
         {error && <div className="form-error">{error}</div>}
 
@@ -172,7 +173,12 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               min={getMinDate()}
               required
             />
-            {dateError && <small className="error-hint">{dateError}</small>}
+            {dateError && (
+              <small className="error-hint">
+                <AlertCircle size={14} aria-hidden="true" />
+                {dateError}
+              </small>
+            )}
             <small className="input-hint">
               Debe ser una fecha futura (no hoy ni anteriores)
             </small>
@@ -181,7 +187,10 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
           {formData.startDate && !dateError && (
             <div className="dates">
               <div className="next-date-preview">
-                <div className="preview-label">📅 Primer Pedido (Semanal)</div>
+                <div className="preview-label">
+                  <CalendarDays size={14} aria-hidden="true" />
+                  Primer Pedido (Semanal)
+                </div>
                 <div className="preview-date">
                   {new Date(formData.startDate).toLocaleDateString("es-MX", {
                     weekday: "long",
@@ -192,7 +201,10 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
                 </div>
               </div>
               <div className="next-date-preview">
-                <div className="preview-label">📅 Próximo Pedido (Semanal)</div>
+                <div className="preview-label">
+                  <CalendarDays size={14} aria-hidden="true" />
+                  Próximo Pedido (Semanal)
+                </div>
                 <div className="preview-date">
                   {new Date(nextDate).toLocaleDateString("es-MX", {
                     weekday: "long",
@@ -219,11 +231,12 @@ export default function CustomerForm({ customer, onClose, onSuccess }) {
               className="btn-primary"
               disabled={loading || !isFormValid()}
             >
+              {!loading && <Save size={16} aria-hidden="true" />}
               {loading
                 ? "Guardando..."
                 : customer
-                ? "💾 Actualizar Cliente"
-                : "💾 Guardar Cliente"}
+                ? "Actualizar Cliente"
+                : "Guardar Cliente"}
             </button>
           </div>
         </form>

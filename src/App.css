@@ -1734,6 +1734,9 @@ textarea {
 }
 
 .next-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--pb-primary);
   font-weight: 500;
 }
@@ -1970,6 +1973,9 @@ textarea {
 }
 
 .preview-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
   color: var(--pb-primary-strong);

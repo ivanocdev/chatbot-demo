@@ -2,6 +2,7 @@ import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { deleteCustomer } from "../../services/customerService";
 import Swal from "sweetalert2";
+import { CalendarDays, Pencil, Trash2, Users } from "lucide-react";
 
 export default function CustomerList({ customers, loading, onEdit, onDelete }) {
   const handleDelete = async (customer) => {
@@ -73,12 +74,14 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
   return (
     <div className="customers-list">
       <div className="section-header">
-        <h2>📋 Clientes ({customers.length})</h2>
+        <h2>Clientes ({customers.length})</h2>
       </div>
 
       {customers.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-icon">👥</div>
+          <div className="empty-icon">
+            <Users size={56} strokeWidth={1.5} aria-hidden="true" />
+          </div>
           <h2>No hay clientes registrados</h2>
           <p>Comienza agregando tu primer cliente con el botón de arriba</p>
         </div>
@@ -135,13 +138,13 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                         {customer.metadata.frequency}
                       </span>
                     ) : (
-                      <span className="text-muted">-</span>
+                      <span className="text-muted">—</span>
                     )}
                   </td>
                   <td>
                     {customer.metadata?.nextDate ? (
                       <span className="next-date">
-                        📅{" "}
+                        <CalendarDays size={14} aria-hidden="true" />
                         {format(
                           new Date(customer.metadata.nextDate),
                           "d MMM yyyy",
@@ -151,7 +154,7 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                         )}
                       </span>
                     ) : (
-                      <span className="text-muted">-</span>
+                      <span className="text-muted">—</span>
                     )}
                   </td>
                   <td className="customer-date">
@@ -165,15 +168,17 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
                         className="btn-action"
                         onClick={() => onEdit(customer)}
                         title="Editar cliente"
+                        aria-label="Editar cliente"
                       >
-                        ✏️
+                        <Pencil size={16} aria-hidden="true" />
                       </button>
                       <button
                         className="btn-action danger"
                         onClick={() => handleDelete(customer)}
                         title="Eliminar cliente"
+                        aria-label="Eliminar cliente"
                       >
-                        🗑️
+                        <Trash2 size={16} aria-hidden="true" />
                       </button>
                     </div>
                   </td>

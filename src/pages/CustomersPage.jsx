@@ -3,6 +3,7 @@ import CustomerForm from "../components/customers/CustomerForm";
 import CustomerList from "../components/customers/CustomerList";
 import { useCustomers } from "../hooks/useCustomers";
 import Modal from "../components/common/Modal";
+import { Plus, X } from "lucide-react";
 
 export default function CustomersPage() {
   const [showForm, setShowForm] = useState(false);
@@ -43,7 +44,8 @@ export default function CustomersPage() {
           </p>
         </div>
         <button className="btn-primary" onClick={() => setShowForm(!showForm)}>
-          {showForm ? "❌ Cancelar" : "➕ Nuevo Cliente"}
+          {showForm ? <X size={18} aria-hidden="true" /> : <Plus size={18} aria-hidden="true" />}
+          {showForm ? "Cancelar" : "Nuevo Cliente"}
         </button>
       </div>
 
