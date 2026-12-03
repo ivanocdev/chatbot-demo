@@ -9,11 +9,11 @@ export default function CustomerList({ customers, loading, onEdit, onDelete }) {
       title: `¿Eliminar a ${customer.name || customer.phone}?`,
       text: "Esta acción no se puede deshacer.",
       icon: "warning",
-      //showCancelButton: true,
-      //confirmButtonColor: "#d33",
-      //cancelButtonColor: "#3085d6",
+      showCancelButton: true,
+      confirmButtonColor: "#d33",
+      cancelButtonColor: "#6b7280",
       confirmButtonText: "Sí, eliminar",
-      //cancelButtonText: "Cancelar",
+      cancelButtonText: "Cancelar",
     });
 
     if (!result.isConfirmed) return;
