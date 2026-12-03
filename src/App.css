@@ -1400,7 +1400,8 @@ textarea {
 
 .promotion-image-container {
   position: relative;
-  height: 200px;
+  /* Mismo formato que las imágenes (2:1) para que no se recorte el texto */
+  aspect-ratio: 2 / 1;
   overflow: hidden;
 }
 
